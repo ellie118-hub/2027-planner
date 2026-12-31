@@ -1,0 +1,1272 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 Digital Life Planner — Personal Headquarters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #1D110F;
+    --bg-base: #261714;
+    --bg-surface: #331F1C;
+    --bg-card: #3E2723;       /* Deep Espresso */
+    --bg-card-alt: #492F2A;
+    --bg-cocoa: #593B34;      /* Warm Cocoa */
+    --pink-petal: #F4C9D6;    /* Petal Reverie */
+    --pink-blush: #E8B4C4;
+    --pink-muted: #D89BAE;
+    --pink-dusty: #C98A9E;
+    --pink-deep: #A65E76;
+    --mauve: #9E7385;
+    --lavender: #8B6D8A;
+    --caramel: #C8A28B;
+    --ivory: #F5F0E6;         /* Ivory Hearth */
+    --ivory-soft: rgba(245, 240, 230, 0.78);
+    --ivory-muted: rgba(245, 240, 230, 0.54);
+    --border-soft: rgba(244, 201, 214, 0.16);
+    --border-strong: rgba(244, 201, 214, 0.34);
+    --success: #A7C4A0;
+    --warn: #E2B887;
+    --danger: #D9828B;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --shadow-card: 0 12px 32px rgba(10, 5, 4, 0.38);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg-deep); color: var(--ivory); font-family: var(--font-sans); font-size: 14px; line-height: 1.55; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--bg-cocoa); border-radius: 99px; border: 2px solid var(--bg-deep); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--pink-dusty); }
+
+  .app-shell { display: flex; min-height: 100vh; background: radial-gradient(circle at 15% 10%, rgba(166, 94, 118, 0.12), transparent 40%), radial-gradient(circle at 85% 85%, rgba(139, 109, 138, 0.12), transparent 45%), var(--bg-deep); }
+  .sidebar { width: 268px; min-width: 268px; background: linear-gradient(180deg, #2B1A17 0%, #201210 100%); border-right: 1px solid var(--border-soft); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; z-index: 40; transition: transform 0.25s ease; }
+  .sidebar-brand { padding: 18px 18px 14px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
+  .brand-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--pink-petal); line-height: 1.1; }
+  .brand-sub { font-size: 10.5px; color: var(--ivory-muted); letter-spacing: 0.9px; text-transform: uppercase; margin-top: 2px; }
+  .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 10px 18px; }
+  .nav-group { margin-bottom: 12px; }
+  .nav-group-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--pink-muted); padding: 6px 10px 4px; opacity: 0.85; }
+  .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 11px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--ivory-soft); font-family: var(--font-sans); font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; transition: all 0.16s ease; margin-bottom: 2px; }
+  .nav-item:hover { background: rgba(244, 201, 214, 0.08); color: var(--ivory); }
+  .nav-item.active { background: linear-gradient(90deg, rgba(244, 201, 214, 0.18), rgba(166, 94, 118, 0.14)); color: var(--pink-petal); border-color: rgba(244, 201, 214, 0.28); font-weight: 600; }
+  .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+  .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
+
+  .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(29, 17, 15, 0.85); border-bottom: 1px solid var(--border-soft); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .menu-toggle { display: none; background: var(--bg-card); border: 1px solid var(--border-soft); color: var(--pink-petal); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 16px; }
+  .crumb { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .content { padding: 22px 24px; max-width: 1400px; width: 100%; margin: 0 auto; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-hero { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 20px; background: linear-gradient(135deg, #3E2723 0%, #2D1B18 55%, #4A2B33 100%); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); }
+  .section-hero.manifest-hero { background: linear-gradient(135deg, #3C222A 0%, #2C191F 50%, #442C3D 100%); }
+  .section-hero.tumar-hero { background: linear-gradient(135deg, #35211E 0%, #462A2C 60%, #2D1B1E 100%); }
+  .hero-floral { position: absolute; right: -10px; bottom: -18px; width: 250px; opacity: 0.22; pointer-events: none; }
+  .hero-floral-left { position: absolute; left: -20px; top: -20px; width: 170px; opacity: 0.14; pointer-events: none; transform: rotate(180deg); }
+  .hero-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--pink-petal); font-weight: 600; margin-bottom: 5px; }
+  .hero-title { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--ivory); line-height: 1.15; margin-bottom: 7px; }
+  .hero-desc { color: var(--ivory-soft); max-width: 720px; font-size: 13.5px; }
+  .hero-actions { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 9px; position: relative; z-index: 2; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-auto { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
+
+  .card { background: linear-gradient(180deg, rgba(62, 39, 35, 0.92), rgba(45, 28, 25, 0.95)); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: 0 8px 24px rgba(10, 5, 4, 0.25); transition: border-color 0.2s ease; }
+  .card:hover { border-color: rgba(244, 201, 214, 0.28); }
+  .card-soft { background: rgba(73, 47, 42, 0.55); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 15px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; flex-wrap: wrap; }
+  .card-title { font-family: var(--font-serif); font-size: 21px; font-weight: 600; color: var(--pink-petal); line-height: 1.2; }
+  .card-subtitle { font-size: 12px; color: var(--ivory-muted); margin-top: 2px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-strong); background: rgba(89, 59, 52, 0.65); color: var(--ivory); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
+  .btn:hover { background: rgba(244, 201, 214, 0.16); border-color: var(--pink-petal); color: var(--pink-petal); transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--pink-dusty), var(--pink-deep)); border-color: rgba(244, 201, 214, 0.45); color: #FFF9FB; }
+  .btn-primary:hover { background: linear-gradient(135deg, var(--pink-blush), var(--pink-dusty)); color: #261714; }
+  .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+  .btn-danger { border-color: rgba(217, 130, 139, 0.4); color: #F5B8BE; }
+  .btn-danger:hover { background: rgba(217, 130, 139, 0.2); border-color: var(--danger); }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; background: rgba(244, 201, 214, 0.13); color: var(--pink-petal); border: 1px solid rgba(244, 201, 214, 0.22); }
+  .badge-mauve { background: rgba(139, 109, 138, 0.22); color: #DEC8DF; border-color: rgba(139, 109, 138, 0.4); }
+  .badge-cocoa { background: rgba(200, 162, 139, 0.16); color: #E8CDBA; border-color: rgba(200, 162, 139, 0.35); }
+  .badge-success { background: rgba(167, 196, 160, 0.16); color: #C5E0BE; border-color: rgba(167, 196, 160, 0.35); }
+  .badge-warn { background: rgba(226, 184, 135, 0.16); color: #F0CFA4; border-color: rgba(226, 184, 135, 0.35); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; }
+  .tab-btn { padding: 7px 14px; border-radius: 99px; border: 1px solid transparent; background: rgba(62, 39, 35, 0.6); color: var(--ivory-soft); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .tab-btn:hover { color: var(--pink-petal); border-color: var(--border-soft); }
+  .tab-btn.active { background: var(--pink-petal); color: #2B1A17; border-color: var(--pink-petal); }
+
+  input, select, textarea { width: 100%; background: #231412; color: var(--ivory); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 9px 12px; font-family: var(--font-sans); font-size: 13px; outline: none; transition: border-color 0.15s ease; }
+  input:focus, select:focus, textarea:focus { border-color: var(--pink-petal); }
+  textarea { min-height: 84px; resize: vertical; }
+  label { display: block; font-size: 11px; font-weight: 600; color: var(--pink-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .form-row { margin-bottom: 12px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .stat-value { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--pink-petal); line-height: 1.1; }
+  .stat-label { font-size: 11px; color: var(--ivory-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  .progress-track { width: 100%; height: 8px; border-radius: 99px; background: rgba(29, 17, 15, 0.7); overflow: hidden; border: 1px solid rgba(244, 201, 214, 0.12); }
+  .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--pink-deep), var(--pink-petal)); transition: width 0.3s ease; }
+
+  .list-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 11px 13px; border-radius: var(--radius-sm); background: rgba(35, 20, 18, 0.65); border: 1px solid var(--border-soft); margin-bottom: 8px; }
+  .list-item.done { opacity: 0.62; }
+  .list-item.done .item-title { text-decoration: line-through; }
+  .chk { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--pink-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 2px; background: transparent; color: #261714; font-size: 11px; font-weight: 700; }
+  .chk.checked { background: var(--pink-petal); border-color: var(--pink-petal); }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-head { text-align: center; font-size: 11px; font-weight: 700; color: var(--pink-muted); padding: 4px 0; text-transform: uppercase; }
+  .cal-cell { min-height: 74px; border-radius: var(--radius-sm); background: rgba(35, 20, 18, 0.62); border: 1px solid var(--border-soft); padding: 6px; cursor: pointer; transition: all 0.15s ease; display: flex; flex-direction: column; gap: 3px; }
+  .cal-cell:hover { border-color: var(--pink-petal); background: rgba(73, 47, 42, 0.7); }
+  .cal-cell.selected { border-color: var(--pink-petal); box-shadow: 0 0 0 1px var(--pink-petal); }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cal-num { font-size: 12px; font-weight: 700; color: var(--ivory); }
+  .cal-pill { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: rgba(244, 201, 214, 0.16); color: var(--pink-petal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+  .media-card { background: linear-gradient(180deg, rgba(62, 39, 35, 0.95), rgba(38, 23, 20, 0.98)); border: 1px solid var(--border-soft); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
+  .media-card:hover { transform: translateY(-2px); border-color: var(--pink-muted); }
+  .media-thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #1D110F; display: block; border-bottom: 1px solid var(--border-soft); }
+  .media-thumb-tall { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #1D110F; display: block; border-bottom: 1px solid var(--border-soft); }
+  .media-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+
+  .month-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .month-tab { padding: 6px 12px; border-radius: 8px 8px 2px 2px; border: 1px solid var(--border-soft); background: #331F1C; color: var(--ivory-soft); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .month-tab.active { background: linear-gradient(135deg, var(--pink-petal), var(--pink-muted)); color: #261714; border-color: var(--pink-petal); }
+  .folder-card { border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--border-strong); cursor: pointer; transition: transform 0.2s ease; background: linear-gradient(145deg, #4E322D, #2D1B18); }
+  .folder-card:hover { transform: translateY(-3px); border-color: var(--pink-petal); }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(12, 6, 5, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 18px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; background: linear-gradient(180deg, #3A2420, #271715); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.65); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+  .modal-title { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--pink-petal); }
+  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 200; background: #3E2723; color: var(--pink-petal); border: 1px solid var(--pink-petal); padding: 10px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+  .toast.show { opacity: 1; }
+  .upload-drop { border: 1.5px dashed var(--pink-muted); border-radius: var(--radius-sm); padding: 14px; text-align: center; background: rgba(35, 20, 18, 0.55); cursor: pointer; }
+  .upload-drop:hover { border-color: var(--pink-petal); background: rgba(244, 201, 214, 0.06); }
+  .upload-preview { max-height: 165px; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border-soft); object-fit: contain; max-width: 100%; }
+
+  .mono { font-family: var(--font-mono); } .serif { font-family: var(--font-serif); } .muted { color: var(--ivory-muted); } .small { font-size: 12px; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mt-1 { margin-top: 6px; } .mt-2 { margin-top: 12px; } .mt-3 { margin-top: 18px; }
+  .mb-1 { margin-bottom: 6px; } .mb-2 { margin-bottom: 12px; } .mb-3 { margin-bottom: 18px; }
+
+  @media (max-width: 980px) {
+    .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: inline-flex; }
+    .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4, .form-grid { grid-template-columns: 1fr; }
+    .content { padding: 14px; }
+    .hero-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div><div class="brand-title">2027 Atelier</div><div class="brand-sub">Personal Digital HQ</div></div>
+      <span class="badge">2027</span>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-sm" data-action="open-search">🔍 Quick Search <span class="mono" style="opacity:.7">⌘K</span></button>
+      <button class="btn btn-sm" data-action="open-backup">💾 Backup & Storage</button>
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="crumb" id="topbar-title">2027 Headquarters</div>
+      </div>
+      <div class="topbar-right">
+        <span class="badge badge-cocoa" id="topbar-date"></span>
+        <button class="btn btn-sm" data-action="open-search">🔍 Search</button>
+        <button class="btn btn-sm btn-primary" data-action="quick-task">+ Task</button>
+      </div>
+    </header>
+    <main class="content" id="main-content"></main>
+  </div>
+</div>
+<div class="modal-backdrop" id="modal-backdrop"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast">Saved</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const FLORAL_SVG = `<svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M290 210C220 205 180 165 130 175C80 185 50 155 20 120" stroke="#F4C9D6" stroke-width="2.2" stroke-linecap="round"/><path d="M260 190C215 150 230 95 175 75C130 58 100 95 60 80" stroke="#F5F0E6" stroke-width="1.6" stroke-linecap="round"/><circle cx="95" cy="60" r="18" stroke="#F4C9D6" stroke-width="1.5"/><circle cx="95" cy="60" r="9" fill="#F4C9D6" fill-opacity="0.35"/><path d="M185 58C193 40 205 40 212 58C230 52 234 65 218 76C228 92 215 100 202 86C188 100 176 90 185 75C168 66 172 52 185 58Z" fill="#F4C9D6" fill-opacity="0.55"/><path d="M122 135C128 122 136 122 141 135C154 130 156 140 145 148C152 160 142 166 133 156C124 166 115 158 121 147C109 140 112 130 122 135Z" fill="#F5F0E6" fill-opacity="0.45"/><circle cx="245" cy="52" r="22" stroke="#F4C9D6" stroke-opacity="0.4" stroke-width="1.5"/></svg>`;
+
+  const NAV_GROUPS = [
+    { label: 'Headquarters', items: [
+      { id: 'home', icon: '🏛️', label: '2027 Homepage' },
+      { id: 'binder', icon: '📖', label: '2027 Vision Binder' },
+      { id: 'lifestyle', icon: '🗓️', label: 'Calendar & Lifestyle' }
+    ]},
+    { label: 'Academics & Ventures', items: [
+      { id: 'academics', icon: '🎓', label: 'Academic Dashboard' },
+      { id: 'research', icon: '🔬', label: 'Research & HAEP' },
+      { id: 'tumar', icon: '⚖️', label: 'Project Tumar' }
+    ]},
+    { label: 'Intellect & Growth', items: [
+      { id: 'knowledge', icon: '🌌', label: 'Knowledge Database' },
+      { id: 'communication', icon: '🎙️', label: 'Communication & Eloquence' },
+      { id: 'social', icon: '🌿', label: 'Social & Emotional Dev' },
+      { id: 'finance', icon: '💳', label: 'Financial Literacy' }
+    ]},
+    { label: 'Culture & Creativity', items: [
+      { id: 'reading', icon: '📚', label: 'Reading Journal' },
+      { id: 'film', icon: '🎬', label: 'Film & Television' },
+      { id: 'anime', icon: '✨', label: 'Anime Tracker' },
+      { id: 'music', icon: '🎧', label: 'Music Discovery' },
+      { id: 'creativity', icon: '🎨', label: 'Creativity & Hobbies' }
+    ]},
+    { label: 'Manifestation & Life', items: [
+      { id: 'manifestation', icon: '🌙', label: 'Manifestation Space' },
+      { id: 'wishlist', icon: '🎀', label: 'Visual Wishlist' },
+      { id: 'journals', icon: '✒️', label: 'Journaling Hub' },
+      { id: 'achievements', icon: '🏆', label: 'Achievements & Memories' },
+      { id: 'reviews', icon: '🪞', label: 'Reflections & Reviews' }
+    ]}
+  ];
+
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DISCIPLINES = ['Physics','Mathematics','Astronomy','History','Politics & International Affairs','Philosophy','Religion & Theology','Economics','Finance','Psychology','Human Behaviour','Sociology','Linguistics','Literature','Art History','Visual Arts','Architecture','Cinema & Storytelling'];
+  const FINANCE_TOPICS = ['Economics','Personal Finance','Budgeting','Saving','Banking','Inflation','Interest','Taxes','Purchasing Power','Consumer Rights','Investment Concepts & Risks','Negotiation','Asking for Discounts','Selling Personal Belongings','Understanding the Value of Money'];
+  const SOCIAL_TOPICS = ['Emotional Intelligence','Social Awareness','Social Confidence','Assertiveness','Boundaries','Conflict Management','Independent Thinking','Building Meaningful Friendships','Negotiation & Persuasion','Becoming Less Socially Passive'];
+
+  const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  const esc = s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(msg = 'Saved') {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function createDefaultData() {
+    return {
+      meta: {
+        ownerName: 'My 2027 Digital Headquarters',
+        affirmation: 'I build my mind with rigor, my voice with grace, and my 2027 with intention.',
+        selectedMonth: 0, selectedDay: '2027-01-15', activeSubTab: {}
+      },
+      tasks: [
+        { id: uid(), title: 'Map out 2027 Physics & Math Olympiad syllabus', domain: 'Academics', due: '2027-01-18', priority: 'High', done: false },
+        { id: uid(), title: 'Draft HAEP essay thesis & initial bibliography', domain: 'Research', due: '2027-01-25', priority: 'High', done: false },
+        { id: uid(), title: 'Outline bilingual KZ/RU core user flow for Project Tumar', domain: 'Project Tumar', due: '2027-02-02', priority: 'High', done: false },
+        { id: uid(), title: 'Schedule German B1 mock exam checkpoint', domain: 'Academics', due: '2027-02-10', priority: 'Medium', done: false }
+      ],
+      events: [
+        { id: uid(), title: '2027 Vision Setting Ritual', date: '2027-01-01', category: 'Personal', notes: 'Write letter to future self & finalize January chapter.' },
+        { id: uid(), title: 'German B1 Preparation Check-In', date: '2027-01-20', category: 'Exam', notes: 'Review grammar and speaking prompts.' }
+      ],
+      academics: {
+        targetGpa: 5.0,
+        subjects: [
+          { id: uid(), name: 'Mathematics', targetGrade: 5.0, currentGrade: 4.8, olympiad: true, mastery: 72, notes: 'Focus on proofs, combinatorics, and Olympiad problem sets.' },
+          { id: uid(), name: 'Physics', targetGrade: 5.0, currentGrade: 4.7, olympiad: true, mastery: 68, notes: 'Deepen mechanics, electromagnetism, and conceptual derivations.' },
+          { id: uid(), name: 'Chemistry', targetGrade: 5.0, currentGrade: 4.8, olympiad: false, mastery: 70, notes: 'Strengthen stoichiometry, equilibrium, and organic foundations.' },
+          { id: uid(), name: 'German (B1 Prep)', targetGrade: 5.0, currentGrade: 4.6, olympiad: false, mastery: 65, notes: 'B1 Lesen, Hören, Schreiben, Sprechen practice.' }
+        ],
+        assessments: [
+          { id: uid(), subject: 'German (B1 Prep)', title: 'B1 Mock Exam — Reading & Listening', type: 'Exam', date: '2027-02-14', score: '', maxScore: '100', status: 'Upcoming' }
+        ],
+        studyLogs: [
+          { id: uid(), date: '2027-01-04', subject: 'Physics', minutes: 45, topic: 'Rotational inertia derivations', reflection: 'Drawing free-body diagrams first made the steps click.' }
+        ],
+        concepts: [
+          { id: uid(), subject: 'Physics', concept: 'Gauss’s Law Symmetry', confusion: 'Choosing the right Gaussian surface', resolution: 'Match surface geometry to field symmetry.', mastered: false }
+        ],
+        mistakes: [
+          { id: uid(), subject: 'Mathematics', source: 'Olympiad Practice #3', mistake: 'Forgot boundary case n = 1 in induction step', correction: 'Always verify base cases separately.' }
+        ],
+        monthlyReviews: []
+      },
+      research: {
+        haep: {
+          title: 'HAEP Essay — Grand Prize Submission', researchQuestion: '', status: 'Brainstorming',
+          deadline: '2027-04-15', wordTarget: 3500, currentWords: 0, thesis: '',
+          notes: 'Focus on original analysis, strong primary evidence, and Grand Prize depth.',
+          milestones: [
+            { id: uid(), title: 'Finalize narrow, compelling research question', done: false },
+            { id: uid(), title: 'Compile 15+ scholarly & primary sources', done: false },
+            { id: uid(), title: 'Complete structured outline & first draft', done: false }
+          ]
+        },
+        opportunities: [
+          { id: uid(), name: 'HAEP Essay Competition (Grand Prize Track)', type: 'Competition', deadline: '2027-04-15', status: 'Active', requirements: 'Original research essay, citations', link: '', notes: 'Flagship 2027 research priority.' }
+        ],
+        sources: [], interviews: [], portfolio: []
+      },
+      tumar: {
+        vision: 'Build a trustworthy bilingual (Kazakh & Russian) digital legal-protection and anti-corruption platform empowering young women facing legal, workplace, academic, and safety challenges.',
+        mission: 'Translate complex legal rights into clear bilingual guidance, safe reporting pathways, verified emergency contacts, and practical anti-corruption literacy.',
+        legalFramework: [{ id: uid(), title: 'KZ/RU Bilingual Rights Glossary', status: 'In Progress', notes: 'Map clear Kazakh & Russian terms for legal protection and anti-corruption reporting.' }],
+        features: [
+          { id: uid(), name: 'Bilingual Rights Navigator (KZ / RU)', priority: 'Core MVP', status: 'Designing', description: 'Interactive guide for legal & safety scenarios.' },
+          { id: uid(), name: 'Verified Help & Crisis Directory', priority: 'Core MVP', status: 'Researching', description: 'Vetted NGOs, hotlines, and legal aid clinics.' }
+        ],
+        collaborators: [], funding: [],
+        milestones: [
+          { id: uid(), title: 'Validate legal accuracy with a pro-bono lawyer or NGO mentor', due: '2027-03-01', done: false },
+          { id: uid(), title: 'Launch bilingual pilot platform', due: '2027-06-01', done: false }
+        ],
+        meetings: [], achievements: []
+      },
+      knowledge: DISCIPLINES.map(name => ({ id: uid(), name, exploredLevel: 15, overviewNotes: '', topics: [] })),
+      communication: {
+        speakingLogs: [],
+        vocabulary: [{ id: uid(), word: 'Perspicacious', pos: 'adjective', meaning: 'Having a ready insight into and understanding of things.', example: 'Her perspicacious analysis turned the debate around.', used: false }],
+        writingSamples: [], arguments: []
+      },
+      social: { topics: SOCIAL_TOPICS.map(name => ({ id: uid(), name, status: 'Exploring', reflection: '', challenge: '' })), challenges: [] },
+      finance: {
+        topics: FINANCE_TOPICS.map(name => ({ id: uid(), name, mastered: false, resources: '', reflection: '' })),
+        ledger: [
+          { id: uid(), date: '2027-01-05', label: 'Monthly Savings Goal', amount: 150, type: 'Savings' },
+          { id: uid(), date: '2027-01-06', label: 'Bookstore Purchase', amount: 28, type: 'Expense' }
+        ]
+      },
+      reading: [], film: [], anime: [], music: [], creativity: [],
+      lifestyle: {
+        routines: [
+          { id: uid(), title: 'Morning hydration & calm start', doneToday: false },
+          { id: uid(), title: 'Evening digital wind-down', doneToday: false }
+        ],
+        wellbeing: { mood: 'Good', energy: 4, sleepHours: 7.5, waterGlasses: 4, waterGoal: 8, movementMinutes: 30, screenHours: 3.5, notes: 'Gentle consistency without guilt.' },
+        digitalOrgChecklist: [{ id: uid(), title: 'Organise desktop & study folders by subject', done: false }]
+      },
+      manifestation: {
+        visionBoard: [],
+        goals: [{ id: uid(), outcome: 'Grand Prize Recognition & Intellectual Confidence', why: 'To prove disciplined curiosity creates real impact.', affirmations: 'My mind is clear, original, and fearless.', practices: 'Scripting & morning visualisation', apps: '', image: '', notes: '' }],
+        scripting: [],
+        routines: [{ id: uid(), title: 'Read personal affirmations slowly', done: false }, { id: uid(), title: '5-minute evening visualisation', done: false }],
+        resources: []
+      },
+      wishlistCategories: ['Books','Technology','Stationery','Clothing','Room Decor','Experiences','Miscellaneous'],
+      wishlist: [],
+      journals: { personal: [], researchIndex: [] },
+      visionBinder: {
+        vision2027: 'A year of intellectual breadth, creative elegance, fearless initiative, and calm self-mastery.',
+        idealIdentity: 'Articulate, deeply curious, emotionally grounded, academically uncompromising, and proactive.',
+        intentions: 'Choose depth over noise; turn ideas like Project Tumar and HAEP into tangible reality.',
+        annualGoals: [
+          { id: uid(), title: 'Achieve 5.0 GPA & Straight As', area: 'Academics', progress: 20 },
+          { id: uid(), title: 'Pass German B1 Examination', area: 'Academics', progress: 35 },
+          { id: uid(), title: 'Submit HAEP Essay & Compete for Grand Prize', area: 'Research', progress: 15 },
+          { id: uid(), title: 'Build Project Tumar into Functioning Platform', area: 'Project Tumar', progress: 10 }
+        ],
+        collage: [], affirmations: 'I do not rush; I build enduring excellence.', letterToFutureSelf: '',
+        months: MONTHS.map((m, i) => ({
+          monthIndex: i, name: m, theme: '', vision: '', priorities: [], academicGoals: [],
+          researchMilestones: [], tumarMilestones: [], intellectualGoals: [], personalDevGoals: [],
+          manifestationIntentions: '', culturePlan: '', importantDates: '', reflections: ''
+        }))
+      },
+      achievements: [], memories: [], reviews: []
+    };
+  }
+
+  let dbInstance = null, STATE = null, CURRENT_PAGE = 'home';
+  function openDB() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open('Planner2027DB', 1);
+      req.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains('state')) e.target.result.createObjectStore('state'); };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  function deepMerge(saved, def) {
+    if (Array.isArray(def)) return Array.isArray(saved) ? saved : def;
+    if (def && typeof def === 'object') {
+      const out = { ...def };
+      if (saved && typeof saved === 'object') for (const k of Object.keys(saved)) out[k] = k in def ? deepMerge(saved[k], def[k]) : saved[k];
+      return out;
+    }
+    return saved !== undefined ? saved : def;
+  }
+  async function loadState() {
+    try {
+      dbInstance = await openDB();
+      const saved = await new Promise((res, rej) => {
+        const req = dbInstance.transaction('state', 'readonly').objectStore('state').get('plannerData');
+        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
+      });
+      if (saved) STATE = deepMerge(saved, createDefaultData());
+      else {
+        const ls = localStorage.getItem('planner2027_fallback');
+        STATE = ls ? deepMerge(JSON.parse(ls), createDefaultData()) : createDefaultData();
+        await saveState(true);
+      }
+    } catch {
+      const ls = localStorage.getItem('planner2027_fallback');
+      STATE = ls ? deepMerge(JSON.parse(ls), createDefaultData()) : createDefaultData();
+    }
+  }
+  async function saveState(silent = false) {
+    try {
+      if (dbInstance) await new Promise((res, rej) => {
+        const tx = dbInstance.transaction('state', 'readwrite');
+        tx.objectStore('state').put(STATE, 'plannerData');
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+    } catch {}
+    try { const j = JSON.stringify(STATE); if (j.length < 4500000) localStorage.setItem('planner2027_fallback', j); } catch {}
+    if (!silent) toast('Saved to 2027 HQ');
+  }
+  function commit(silent = false) { saveState(silent); render(); }
+
+  function readImageFile(file) {
+    return new Promise((res, rej) => {
+      if (!file || !file.type.startsWith('image/')) return rej(new Error('Please choose an image file.'));
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 1050; let w = img.width, h = img.height;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h*max/w); w = max; } else { w = Math.round(w*max/h); h = max; } }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          res(c.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => rej(new Error('Invalid image file.'));
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalBox = document.getElementById('modal-box');
+  function openModal(title, html, onMount) {
+    modalBox.innerHTML = `<div class="modal-head"><div class="modal-title">${esc(title)}</div><button class="btn btn-sm" id="m-close">✕ Close</button></div>${html}`;
+    modalBackdrop.classList.add('open');
+    document.getElementById('m-close').onclick = closeModal;
+    if (onMount) onMount(modalBox);
+  }
+  function closeModal() { modalBackdrop.classList.remove('open'); modalBox.innerHTML = ''; }
+  modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+
+  function openFormModal(title, fields, onSubmit, imgCfg = null) {
+    const imgHTML = imgCfg ? `
+      <div class="form-row" data-img-widget>
+        <label>${esc(imgCfg.label)} ${imgCfg.required ? '<span style="color:var(--pink-petal)">* Required</span>' : ''}</label>
+        <div class="upload-drop" data-img-drop>
+          <div style="font-size:13px;color:var(--pink-petal);font-weight:600">📷 Click to upload photo from your device</div>
+          <div class="small muted">Saved locally inside IndexedDB</div>
+          <input type="file" accept="image/*" data-img-file style="display:none" />
+          <img class="upload-preview" data-img-preview style="display:none" alt="Preview"/>
+        </div>
+        <input class="mt-1" type="url" data-img-url placeholder="Or paste an image URL (https://...)" value="${imgCfg.initial && !imgCfg.initial.startsWith('data:') ? esc(imgCfg.initial) : ''}" />
+      </div>` : '';
+
+    const fieldsHTML = fields.map(f => {
+      const val = f.val ?? '';
+      if (f.type === 'select') return `<div class="form-row"><label>${esc(f.label)}</label><select name="${f.name}">${f.options.map(o => `<option value="${esc(o)}" ${String(val)===String(o)?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+      if (f.type === 'textarea') return `<div class="form-row"><label>${esc(f.label)}</label><textarea name="${f.name}" ${f.req?'required':''} placeholder="${esc(f.ph||'')}">${esc(val)}</textarea></div>`;
+      return `<div class="form-row"><label>${esc(f.label)}</label><input type="${f.type||'text'}" name="${f.name}" value="${esc(val)}" ${f.req?'required':''} ${f.step?`step="${f.step}"`:''} ${f.min!=null?`min="${f.min}"`:''} ${f.max!=null?`max="${f.max}"`:''} placeholder="${esc(f.ph||'')}" /></div>`;
+    }).join('');
+
+    openModal(title, `<form id="dyn-form">${imgHTML}${fieldsHTML}<button class="btn btn-primary" type="submit">Save</button></form>`, box => {
+      let getImg = () => '';
+      if (imgCfg) {
+        const w = box.querySelector('[data-img-widget]');
+        let cur = imgCfg.initial || '';
+        const prev = w.querySelector('[data-img-preview]'), file = w.querySelector('[data-img-file]'), url = w.querySelector('[data-img-url]');
+        const setP = s => { cur = s || ''; prev.src = cur; prev.style.display = cur ? 'inline-block' : 'none'; };
+        setP(cur);
+        w.querySelector('[data-img-drop]').onclick = () => file.click();
+        file.onchange = async () => { if (file.files[0]) { try { const d = await readImageFile(file.files[0]); url.value=''; setP(d); } catch(err){ alert(err.message); } } };
+        url.oninput = () => setP(url.value.trim());
+        getImg = () => cur;
+      }
+      box.querySelector('#dyn-form').onsubmit = ev => {
+        ev.preventDefault();
+        const img = getImg();
+        if (imgCfg?.required && !img) { alert('Please upload a picture or paste an image URL first!'); return; }
+        const obj = {};
+        new FormData(ev.target).forEach((v, k) => obj[k] = v);
+        onSubmit(obj, img);
+        closeModal(); commit();
+      };
+    });
+  }
+
+  function renderDonutSVG(slices, top, sub) {
+    const total = slices.reduce((s, x) => s + x.value, 0) || 1;
+    let acc = 0, r = 52, c = 2 * Math.PI * r;
+    const arcs = slices.map(sl => {
+      const len = (sl.value / total) * c, dash = `${len} ${c - len}`, off = -acc; acc += len;
+      return `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${sl.color}" stroke-width="18" stroke-dasharray="${dash}" stroke-dashoffset="${off}"/>`;
+    }).join('');
+    return `<svg width="160" height="160" viewBox="0 0 140 140" style="display:block;margin:0 auto"><g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="${r}" fill="none" stroke="rgba(245,240,230,0.08)" stroke-width="18"/>${arcs}</g><text x="70" y="67" text-anchor="middle" fill="#F4C9D6" font-family="Cormorant Garamond, serif" font-size="20" font-weight="700">${esc(top)}</text><text x="70" y="84" text-anchor="middle" fill="#F5F0E6" fill-opacity="0.6" font-size="10">${esc(sub)}</text></svg>`;
+  }
+  function renderSleepGaugeSVG(h) {
+    const pct = Math.min(1, Math.max(0, h / 12)), arc = 220;
+    return `<svg width="200" height="120" viewBox="0 0 200 120" style="display:block;margin:0 auto"><path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="rgba(244,201,214,0.16)" stroke-width="14" stroke-linecap="round" stroke-dasharray="3 6"/><path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="#F4C9D6" stroke-width="14" stroke-linecap="round" stroke-dasharray="${pct*arc} ${arc}"/><text x="100" y="88" text-anchor="middle" fill="#F4C9D6" font-family="Cormorant Garamond, serif" font-size="30" font-weight="700">${h}h</text><text x="100" y="106" text-anchor="middle" fill="#F5F0E6" fill-opacity="0.6" font-size="10">sleep reflection</text></svg>`;
+  }
+
+  const getTab = (k, fb) => STATE.meta.activeSubTab[k] || fb;
+  const setTab = (k, v) => { STATE.meta.activeSubTab[k] = v; commit(true); };
+  const hero = (k, t, d, act = '', cls = '') => `<div class="section-hero ${cls}"><div class="hero-floral-left">${FLORAL_SVG}</div><div class="hero-floral">${FLORAL_SVG}</div><div class="hero-kicker">${esc(k)}</div><h1 class="hero-title">${esc(t)}</h1><p class="hero-desc">${esc(d)}</p>${act?`<div class="hero-actions">${act}</div>`:''}</div>`;
+  const taskRow = t => `<div class="list-item ${t.done?'done':''}"><div class="flex-row" style="align-items:flex-start;flex:1"><button class="chk ${t.done?'checked':''}" data-action="toggle-task" data-id="${t.id}">${t.done?'✓':''}</button><div><div class="item-title" style="font-weight:500">${esc(t.title)}</div><div class="flex-row mt-1"><span class="badge badge-mauve">${esc(t.domain)}</span>${t.due?`<span class="small muted">📅 ${esc(t.due)}</span>`:''}<span class="badge ${t.priority==='High'?'badge-warn':''}">${esc(t.priority)}</span></div></div></div><button class="btn btn-sm btn-danger" data-action="del-task" data-id="${t.id}">✕</button></div>`;
+  const avgGpa = () => STATE.academics.subjects.length ? (STATE.academics.subjects.reduce((s,x)=>s+Number(x.currentGrade||0),0)/STATE.academics.subjects.length).toFixed(2) : '5.00';
+
+  function miniCal(mIdx, pickDay = false) {
+    const first = new Date(2027, mIdx, 1).getDay(), days = new Date(2027, mIdx + 1, 0).getDate();
+    let html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-head">${d}</div>`).join('');
+    for (let i = 0; i < first; i++) html += `<div class="cal-cell empty"></div>`;
+    for (let d = 1; d <= days; d++) {
+      const iso = `2027-${String(mIdx+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const items = [...STATE.events.filter(e=>e.date===iso).map(e=>e.title), ...STATE.academics.assessments.filter(a=>a.date===iso).map(a=>'📝 '+a.title), ...STATE.tasks.filter(t=>t.due===iso).map(t=>t.title)];
+      html += `<div class="cal-cell ${STATE.meta.selectedDay===iso?'selected':''}" data-action="${pickDay?'select-day':'goto-day'}" data-date="${iso}"><div class="cal-num">${d}</div>${items.slice(0,2).map(x=>`<div class="cal-pill">${esc(x)}</div>`).join('')}${items.length>2?`<div class="small muted">+${items.length-2}</div>`:''}</div>`;
+    }
+    return `<div class="cal-grid">${html}</div>`;
+  }
+
+  const VIEWS = {
+    home() {
+      const today = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+      const openT = STATE.tasks.filter(t=>!t.done), mIdx = STATE.meta.selectedMonth || 0;
+      const recentJ = [...STATE.journals.personal].slice(0, 3);
+      return `
+        ${hero(`Welcome to 2027 • ${today}`, STATE.meta.ownerName, 'Your unified atelier for academic excellence, HAEP research, Project Tumar, intellectual curiosity, personal growth, culture, and manifestation.', `
+          <button class="btn btn-primary" data-action="quick-task">+ New Task</button>
+          <button class="btn" data-action="add-pj">+ Journal Entry</button>
+          <button class="btn" data-action="add-wl">+ Wishlist Item</button>
+          <button class="btn" data-action="goto" data-page="binder">📖 2027 Vision Binder</button>
+          <button class="btn" data-action="goto" data-page="manifestation">🌙 Manifestation</button>
+        `)}
+        <div class="card mb-3 flex-between" style="background:linear-gradient(90deg, rgba(166,94,118,0.22), rgba(62,39,35,0.92));">
+          <div><div class="small muted" style="text-transform:uppercase;letter-spacing:1px">Personal Affirmation</div><div class="serif" style="font-size:22px;font-style:italic;color:var(--pink-petal)">“${esc(STATE.meta.affirmation)}”</div></div>
+          <button class="btn btn-sm" data-action="edit-aff">✎ Edit</button>
+        </div>
+        <div class="grid grid-4 mb-3">
+          <div class="card"><div class="stat-label">Academic GPA</div><div class="stat-value">${avgGpa()} <span style="font-size:14px;color:var(--ivory-muted)">/ 5.0</span></div><div class="small muted">${STATE.academics.subjects.length} subjects tracked</div></div>
+          <div class="card"><div class="stat-label">Active Deadlines</div><div class="stat-value">${openT.length}</div><div class="small muted">${STATE.tasks.length-openT.length} completed</div></div>
+          <div class="card"><div class="stat-label">Knowledge Topics</div><div class="stat-value">${STATE.knowledge.reduce((s,d)=>s+d.topics.length,0)}</div><div class="small muted">across ${STATE.knowledge.length} disciplines</div></div>
+          <div class="card"><div class="stat-label">Culture & Wishlist</div><div class="stat-value">${STATE.reading.length+STATE.film.length+STATE.anime.length}</div><div class="small muted">${STATE.wishlist.length} wishlist photos</div></div>
+        </div>
+        <div class="grid grid-2 mb-3">
+          <div class="card"><div class="card-header"><div><div class="card-title">2027 Calendar — ${MONTHS[mIdx]}</div><div class="card-subtitle">Unified deadlines & events</div></div><div class="flex-row"><button class="btn btn-sm" data-action="prev-m">◀</button><button class="btn btn-sm" data-action="next-m">▶</button></div></div>${miniCal(mIdx)}</div>
+          <div class="card"><div class="card-header"><div><div class="card-title">Priorities & Upcoming Deadlines</div><div class="card-subtitle">Synced from all sections</div></div><button class="btn btn-sm" data-action="quick-task">+ Add</button></div>${openT.slice(0,6).map(taskRow).join('') || '<p class="muted">No pending tasks right now.</p>'}</div>
+        </div>
+        <div class="grid grid-3 mb-3">
+          <div class="card"><div class="card-header"><div class="card-title">Annual Goals</div><button class="btn btn-sm" data-action="goto" data-page="binder">Binder</button></div>${STATE.visionBinder.annualGoals.map(g=>`<div class="mb-2"><div class="flex-between small"><span>${esc(g.title)}</span><span class="badge">${g.progress}%</span></div><div class="progress-track mt-1"><div class="progress-fill" style="width:${g.progress}%"></div></div></div>`).join('')}</div>
+          <div class="card"><div class="card-header"><div class="card-title">Flagship Projects</div></div>
+            <div class="list-item"><div><strong style="color:var(--pink-petal)">🔬 HAEP Essay</strong><div class="small muted">${esc(STATE.research.haep.status)} • Due ${esc(STATE.research.haep.deadline)}</div></div><button class="btn btn-sm" data-action="goto" data-page="research">Open</button></div>
+            <div class="list-item"><div><strong style="color:var(--pink-petal)">⚖️ Project Tumar</strong><div class="small muted">${STATE.tumar.features.length} features • ${STATE.tumar.milestones.filter(m=>m.done).length}/${STATE.tumar.milestones.length} milestones</div></div><button class="btn btn-sm" data-action="goto" data-page="tumar">Open</button></div>
+            <div class="list-item"><div><strong style="color:var(--pink-petal)">🎓 German B1 & 5.0 GPA</strong><div class="small muted">${STATE.academics.studyLogs.length} study sessions logged</div></div><button class="btn btn-sm" data-action="goto" data-page="academics">Open</button></div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title">Journals & Personal Dev</div><button class="btn btn-sm" data-action="goto" data-page="journals">Hub</button></div>${recentJ.map(j=>`<div class="list-item"><div><strong>${esc(j.title)}</strong><div class="small muted">${esc(j.date)}</div></div></div>`).join('') || '<p class="small muted mb-2">Start journaling whenever inspiration strikes.</p>'}<div class="card-soft small">• Vocabulary words: <strong>${STATE.communication.vocabulary.length}</strong><br>• Financial topics mastered: <strong>${STATE.finance.topics.filter(t=>t.mastered).length}/${STATE.finance.topics.length}</strong></div></div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">My 2027 Workspaces</div></div><div class="grid grid-4">${[['academics','Academics & 5.0 GPA','Grades, Mistake Log','#4E312D'],['tumar','Project Tumar','KZ/RU Legal Protection','#512D35'],['knowledge','Knowledge Curriculum','18 Disciplines','#3E2A35'],['wishlist','Visual Wishlist','Photo Gallery','#59363F']].map(([p,t,s,c])=>`<div class="folder-card" style="background:linear-gradient(145deg,${c},#231412)" data-action="goto" data-page="${p}"><div class="small" style="color:var(--pink-petal);text-transform:uppercase">Workspace</div><div class="serif" style="font-size:20px;font-weight:700;margin:4px 0">${t}</div><div class="small muted">${s}</div></div>`).join('')}</div></div>
+      `;
+    },
+
+    academics() {
+      const tab = getTab('academics','subjects'), ac = STATE.academics;
+      return `
+        ${hero('Part III • Academic Excellence', 'Academic Dashboard — 5.0 GPA Pursuit', 'Straight As, Math, Physics, Chemistry, Olympiads, and German B1—without unrealistic daily pressure.', `<button class="btn btn-primary" data-action="add-subject">+ Subject</button><button class="btn" data-action="add-assess">+ Exam / Assignment</button><button class="btn" data-action="add-study">+ Study Log</button>`)}
+        <div class="grid grid-4 mb-3">
+          <div class="card"><div class="stat-label">Average GPA</div><div class="stat-value">${avgGpa()}</div><div class="small muted">Target: 5.0</div></div>
+          <div class="card"><div class="stat-label">Assessments</div><div class="stat-value">${ac.assessments.length}</div><div class="small muted">Exams & assignments</div></div>
+          <div class="card"><div class="stat-label">Difficult Concepts</div><div class="stat-value">${ac.concepts.filter(c=>!c.mastered).length}</div><div class="small muted">${ac.concepts.filter(c=>c.mastered).length} mastered</div></div>
+          <div class="card"><div class="stat-label">Mistake Log</div><div class="stat-value">${ac.mistakes.length}</div><div class="small muted">Tracked corrections</div></div>
+        </div>
+        <div class="tabs">${[['subjects','Subjects & Mastery'],['assessments','Exams & Assignments'],['logs','Study Logs'],['concepts','Difficult Concepts'],['mistakes','Mistake Log'],['reviews','Monthly Reviews']].map(([id,l])=>`<button class="tab-btn ${tab===id?'active':''}" data-action="subtab" data-page="academics" data-tab="${id}">${l}</button>`).join('')}</div>
+        ${tab==='subjects'?`<div class="grid grid-2">${ac.subjects.map(s=>`<div class="card"><div class="card-header"><div><div class="card-title">${esc(s.name)}</div><div class="card-subtitle">${s.olympiad?'🏅 Olympiad Track • ':''}Target ${s.targetGrade}</div></div><span class="badge">${s.currentGrade} / 5.0</span></div><div class="small mb-2">${esc(s.notes)}</div><div class="flex-between small"><span>Mastery</span><span>${s.mastery}%</span></div><div class="progress-track mt-1 mb-2"><div class="progress-fill" style="width:${s.mastery}%"></div></div><div class="flex-row"><button class="btn btn-sm" data-action="edit-subject" data-id="${s.id}">✎ Edit</button><button class="btn btn-sm btn-danger" data-action="del-acad" data-key="subjects" data-id="${s.id}">Delete</button></div></div>`).join('')}</div>`:''}
+        ${tab==='assessments'?`<div class="card"><div class="card-header"><div class="card-title">Exams & Assignments</div><button class="btn btn-sm btn-primary" data-action="add-assess">+ Add</button></div>${ac.assessments.map(a=>`<div class="list-item"><div><strong>${esc(a.title)}</strong><div class="flex-row mt-1"><span class="badge">${esc(a.subject)}</span><span class="badge badge-mauve">${esc(a.type)}</span><span class="small muted">📅 ${esc(a.date)}</span><span class="badge">${a.score?`${a.score}/${a.maxScore}`:esc(a.status)}</span></div></div><button class="btn btn-sm btn-danger" data-action="del-acad" data-key="assessments" data-id="${a.id}">✕</button></div>`).join('')||'<p class="muted">No assessments yet.</p>'}</div>`:''}
+        ${tab==='logs'?`<div class="card"><div class="card-header"><div class="card-title">Study-Session Logs</div><button class="btn btn-sm btn-primary" data-action="add-study">+ Log</button></div>${ac.studyLogs.map(l=>`<div class="list-item"><div><strong>${esc(l.topic)}</strong> <span class="badge">${esc(l.subject)}</span> <span class="badge badge-cocoa">${l.minutes}m</span><div class="small muted mt-1">${esc(l.date)} — ${esc(l.reflection)}</div></div><button class="btn btn-sm btn-danger" data-action="del-acad" data-key="studyLogs" data-id="${l.id}">✕</button></div>`).join('')}</div>`:''}
+        ${tab==='concepts'?`<div class="card"><div class="card-header"><div class="card-title">Difficult-Concepts Database</div><button class="btn btn-sm btn-primary" data-action="add-concept">+ Concept</button></div>${ac.concepts.map(c=>`<div class="list-item ${c.mastered?'done':''}"><div class="flex-row" style="align-items:flex-start"><button class="chk ${c.mastered?'checked':''}" data-action="tog-concept" data-id="${c.id}">${c.mastered?'✓':''}</button><div><strong class="item-title">${esc(c.concept)}</strong> <span class="badge">${esc(c.subject)}</span><div class="small muted">Confusion: ${esc(c.confusion)}</div><div class="small" style="color:var(--pink-petal)">Resolution: ${esc(c.resolution)}</div></div></div><button class="btn btn-sm btn-danger" data-action="del-acad" data-key="concepts" data-id="${c.id}">✕</button></div>`).join('')}</div>`:''}
+        ${tab==='mistakes'?`<div class="card"><div class="card-header"><div class="card-title">Mistake & Correction Log</div><button class="btn btn-sm btn-primary" data-action="add-mistake">+ Mistake</button></div>${ac.mistakes.map(m=>`<div class="list-item"><div><strong>${esc(m.mistake)}</strong> <span class="badge">${esc(m.subject)}</span><div class="small muted">Source: ${esc(m.source)}</div><div class="small" style="color:var(--success)">✓ ${esc(m.correction)}</div></div><button class="btn btn-sm btn-danger" data-action="del-acad" data-key="mistakes" data-id="${m.id}">✕</button></div>`).join('')}</div>`:''}
+        ${tab==='reviews'?`<div class="card"><div class="card-header"><div class="card-title">Monthly Academic Reviews</div><button class="btn btn-sm btn-primary" data-action="add-acad-rev">+ Review</button></div>${ac.monthlyReviews.map(r=>`<div class="list-item"><div><strong>${esc(r.month)}</strong> <span class="badge">${esc(r.rating)}</span><div class="small mt-1">${esc(r.wins)}</div><div class="small muted">Next: ${esc(r.focus)}</div></div><button class="btn btn-sm btn-danger" data-action="del-acad" data-key="monthlyReviews" data-id="${r.id}">✕</button></div>`).join('')||'<p class="muted">Add a monthly review anytime.</p>'}</div>`:''}
+      `;
+    },
+
+    research() {
+      const r = STATE.research, h = r.haep, tab = getTab('research','haep');
+      return `
+        ${hero('Part III • Research & Prestige', 'HAEP Essay & Research Opportunities', 'HAEP Grand Prize preparation, research competitions, interview prep, scholarly sources, and completed portfolio.', `<button class="btn btn-primary" data-action="edit-haep">✎ Edit HAEP</button><button class="btn" data-action="add-opp">+ Opportunity</button><button class="btn" data-action="add-src">+ Source</button>`)}
+        <div class="tabs">${[['haep','HAEP Grand Prize HQ'],['opportunities','Opportunities'],['sources','Sources'],['interviews','Interviews'],['portfolio','Portfolio']].map(([id,l])=>`<button class="tab-btn ${tab===id?'active':''}" data-action="subtab" data-page="research" data-tab="${id}">${l}</button>`).join('')}</div>
+        ${tab==='haep'?`<div class="grid grid-2"><div class="card"><div class="card-header"><div><div class="card-title">${esc(h.title)}</div><div class="card-subtitle">${esc(h.status)} • Due ${esc(h.deadline)}</div></div><button class="btn btn-sm" data-action="edit-haep">✎</button></div><div class="mb-2"><strong>Research Question:</strong> <span class="muted">${esc(h.researchQuestion||'Define central question')}</span></div><div class="mb-2"><strong>Thesis:</strong> <span class="muted">${esc(h.thesis||'Draft core thesis')}</span></div><div class="mb-2"><strong>Notes:</strong> <span class="muted">${esc(h.notes)}</span></div><div class="flex-between small"><span>Word Progress</span><span>${h.currentWords} / ${h.wordTarget}</span></div><div class="progress-track mt-1"><div class="progress-fill" style="width:${Math.min(100,Math.round(h.currentWords/(h.wordTarget||1)*100))}%"></div></div></div><div class="card"><div class="card-header"><div class="card-title">HAEP Milestones</div><button class="btn btn-sm btn-primary" data-action="add-haep-ms">+ Milestone</button></div>${h.milestones.map(m=>`<div class="list-item ${m.done?'done':''}"><div class="flex-row"><button class="chk ${m.done?'checked':''}" data-action="tog-haep-ms" data-id="${m.id}">${m.done?'✓':''}</button><span class="item-title">${esc(m.title)}</span></div><button class="btn btn-sm btn-danger" data-action="del-haep-ms" data-id="${m.id}">✕</button></div>`).join('')}</div></div>`:''}
+        ${tab==='opportunities'?`<div class="card"><div class="card-header"><div class="card-title">Competitions & Programmes</div><button class="btn btn-sm btn-primary" data-action="add-opp">+ Add</button></div><div class="grid grid-2">${r.opportunities.map(o=>`<div class="card-soft"><div class="flex-between"><strong style="color:var(--pink-petal)">${esc(o.name)}</strong><span class="badge">${esc(o.status)}</span></div><div class="small muted mt-1">${esc(o.type)} • ${esc(o.deadline||'TBD')}</div><div class="small mt-1">${esc(o.requirements)}</div><div class="small muted">${esc(o.notes)}</div><div class="flex-row mt-2">${o.link?`<a class="btn btn-sm" href="${esc(o.link)}" target="_blank">↗ Link</a>`:''}<button class="btn btn-sm" data-action="edit-opp" data-id="${o.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-res" data-key="opportunities" data-id="${o.id}">✕</button></div></div>`).join('')}</div></div>`:''}
+        ${tab==='sources'?`<div class="card"><div class="card-header"><div class="card-title">Source Database</div><button class="btn btn-sm btn-primary" data-action="add-src">+ Source</button></div>${r.sources.map(s=>`<div class="list-item"><div><strong>${esc(s.title)}</strong> <span class="badge">${esc(s.project)}</span><div class="small muted">${esc(s.author)} (${esc(s.year)}) — ${esc(s.takeaway)}</div></div><button class="btn btn-sm btn-danger" data-action="del-res" data-key="sources" data-id="${s.id}">✕</button></div>`).join('')||'<p class="muted">No sources added yet.</p>'}</div>`:''}
+        ${tab==='interviews'?`<div class="card"><div class="card-header"><div class="card-title">Interview Prep</div><button class="btn btn-sm btn-primary" data-action="add-int">+ Prompt</button></div>${r.interviews.map(x=>`<div class="list-item"><div><strong>${esc(x.question)}</strong> <span class="badge">${esc(x.program)}</span><div class="small muted mt-1">${esc(x.answer)}</div></div><button class="btn btn-sm btn-danger" data-action="del-res" data-key="interviews" data-id="${x.id}">✕</button></div>`).join('')||'<p class="muted">Add interview questions & talking points.</p>'}</div>`:''}
+        ${tab==='portfolio'?`<div class="card"><div class="card-header"><div class="card-title">Completed Portfolio</div><button class="btn btn-sm btn-primary" data-action="add-port">+ Work</button></div>${r.portfolio.map(x=>`<div class="list-item"><div><strong>${esc(x.title)}</strong> <span class="badge badge-success">${esc(x.date)}</span><div class="small muted">${esc(x.summary)}</div></div><button class="btn btn-sm btn-danger" data-action="del-res" data-key="portfolio" data-id="${x.id}">✕</button></div>`).join('')||'<p class="muted">Archive finished research works here.</p>'}</div>`:''}
+      `;
+    },
+
+    tumar() {
+      const tu = STATE.tumar, tab = getTab('tumar','overview'), tTasks = STATE.tasks.filter(t=>t.domain==='Project Tumar');
+      return `
+        ${hero('Part III • Flagship Initiative', 'Project Tumar — Bilingual KZ/RU Legal & Anti-Corruption HQ', 'Developing a Kazakh/Russian legal-protection and anti-corruption platform for young women facing legal and safety challenges.', `<button class="btn btn-primary" data-action="add-tu-feat">+ Feature</button><button class="btn" data-action="add-tu-ms">+ Milestone</button><button class="btn" data-action="quick-task-tumar">+ Tumar Task</button>`, 'tumar-hero')}
+        <div class="tabs">${[['overview','Vision, Legal & Features'],['partners','Collaborators & Funding'],['roadmap','Milestones & Tasks'],['notes','Meetings & Wins']].map(([id,l])=>`<button class="tab-btn ${tab===id?'active':''}" data-action="subtab" data-page="tumar" data-tab="${id}">${l}</button>`).join('')}</div>
+        ${tab==='overview'?`<div class="grid grid-2 mb-3"><div class="card"><div class="card-header"><div class="card-title">Vision & Mission</div><button class="btn btn-sm" data-action="edit-tu-core">✎ Edit</button></div><div class="mb-2"><strong>Vision:</strong><div class="small muted mt-1">${esc(tu.vision)}</div></div><div><strong>Mission:</strong><div class="small muted mt-1">${esc(tu.mission)}</div></div></div><div class="card"><div class="card-header"><div class="card-title">Legal & Social Framework</div><button class="btn btn-sm btn-primary" data-action="add-tu-legal">+ Note</button></div>${tu.legalFramework.map(l=>`<div class="list-item"><div><strong>${esc(l.title)}</strong> <span class="badge">${esc(l.status)}</span><div class="small muted">${esc(l.notes)}</div></div><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="legalFramework" data-id="${l.id}">✕</button></div>`).join('')}</div></div><div class="card"><div class="card-header"><div class="card-title">Feature & Product Roadmap</div><button class="btn btn-sm btn-primary" data-action="add-tu-feat">+ Feature</button></div><div class="grid grid-3">${tu.features.map(f=>`<div class="card-soft"><div class="flex-between"><span class="badge">${esc(f.priority)}</span><span class="badge badge-mauve">${esc(f.status)}</span></div><div class="serif" style="font-size:19px;font-weight:700;color:var(--pink-petal);margin:6px 0">${esc(f.name)}</div><div class="small muted">${esc(f.description)}</div><div class="flex-row mt-2"><button class="btn btn-sm" data-action="edit-tu-feat" data-id="${f.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="features" data-id="${f.id}">✕</button></div></div>`).join('')}</div></div>`:''}
+        ${tab==='partners'?`<div class="grid grid-2"><div class="card"><div class="card-header"><div class="card-title">Collaborators & Organisations</div><button class="btn btn-sm btn-primary" data-action="add-tu-part">+ Add</button></div>${tu.collaborators.map(c=>`<div class="list-item"><div><strong>${esc(c.name)}</strong> <span class="badge">${esc(c.role)}</span><div class="small muted">${esc(c.contact)} — ${esc(c.notes)}</div></div><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="collaborators" data-id="${c.id}">✕</button></div>`).join('')||'<p class="muted">Add legal advisors, NGOs, and partners.</p>'}</div><div class="card"><div class="card-header"><div class="card-title">Funding & Grants</div><button class="btn btn-sm btn-primary" data-action="add-tu-fund">+ Add</button></div>${tu.funding.map(f=>`<div class="list-item"><div><strong>${esc(f.name)}</strong> <span class="badge badge-cocoa">${esc(f.amount)}</span><div class="small muted">${esc(f.deadline)} • ${esc(f.status)}</div></div><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="funding" data-id="${f.id}">✕</button></div>`).join('')||'<p class="muted">Track incubators and grants.</p>'}</div></div>`:''}
+        ${tab==='roadmap'?`<div class="grid grid-2"><div class="card"><div class="card-header"><div class="card-title">Project Milestones</div><button class="btn btn-sm btn-primary" data-action="add-tu-ms">+ Milestone</button></div>${tu.milestones.map(m=>`<div class="list-item ${m.done?'done':''}"><div class="flex-row"><button class="chk ${m.done?'checked':''}" data-action="tog-tu-ms" data-id="${m.id}">${m.done?'✓':''}</button><div><strong class="item-title">${esc(m.title)}</strong><div class="small muted">Target: ${esc(m.due)}</div></div></div><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="milestones" data-id="${m.id}">✕</button></div>`).join('')}</div><div class="card"><div class="card-header"><div class="card-title">Tumar Task Queue (Synced)</div><button class="btn btn-sm btn-primary" data-action="quick-task-tumar">+ Task</button></div>${tTasks.map(taskRow).join('')||'<p class="muted">No active Tumar tasks.</p>'}</div></div>`:''}
+        ${tab==='notes'?`<div class="grid grid-2"><div class="card"><div class="card-header"><div class="card-title">Meeting Notes</div><button class="btn btn-sm btn-primary" data-action="add-tu-meet">+ Note</button></div>${tu.meetings.map(n=>`<div class="list-item"><div><strong>${esc(n.title)}</strong> <span class="badge">${esc(n.date)}</span><div class="small muted mt-1">${esc(n.notes)}</div></div><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="meetings" data-id="${n.id}">✕</button></div>`).join('')||'<p class="muted">No meeting notes yet.</p>'}</div><div class="card"><div class="card-header"><div class="card-title">Completed Achievements</div><button class="btn btn-sm btn-primary" data-action="add-tu-win">+ Win</button></div>${tu.achievements.map(a=>`<div class="list-item"><div><strong style="color:var(--pink-petal)">🏆 ${esc(a.title)}</strong><div class="small muted">${esc(a.date)} — ${esc(a.impact)}</div></div><button class="btn btn-sm btn-danger" data-action="del-tu" data-key="achievements" data-id="${a.id}">✕</button></div>`).join('')||'<p class="muted">Celebrate every step forward.</p>'}</div></div>`:''}
+      `;
+    },
+
+    knowledge() {
+      const selId = getTab('knowledge_sel', STATE.knowledge[0]?.id);
+      const disc = STATE.knowledge.find(d=>d.id===selId) || STATE.knowledge[0];
+      return `
+        ${hero('Part IV • Intellectual Versatility', 'Personal Knowledge & Learning Curriculum', 'Flexible self-directed exploration across 18 disciplines—saving books, articles, questions, and interdisciplinary connections.', `<button class="btn btn-primary" data-action="add-ktopic" data-disc="${disc.id}">+ Topic in ${esc(disc.name)}</button>`)}
+        <div class="card mb-3"><div class="card-header"><div class="card-title">18 Disciplines Overview</div><div class="card-subtitle">Select any field to explore or curate topics</div></div><div class="grid grid-auto">${STATE.knowledge.map(d=>`<div class="card-soft" style="cursor:pointer;${d.id===disc.id?'border-color:var(--pink-petal);background:rgba(166,94,118,0.22)':''}" data-action="sel-disc" data-id="${d.id}"><div class="flex-between"><strong style="color:var(--pink-petal)">${esc(d.name)}</strong><span class="badge">${d.topics.length}</span></div><div class="progress-track mt-2"><div class="progress-fill" style="width:${Math.min(100,d.exploredLevel)}%"></div></div></div>`).join('')}</div></div>
+        <div class="card"><div class="card-header"><div><div class="card-title">${esc(disc.name)}</div><div class="card-subtitle">Depth: ${disc.exploredLevel}%</div></div><div class="flex-row"><button class="btn btn-sm" data-action="edit-disc" data-id="${disc.id}">✎ Overview</button><button class="btn btn-sm btn-primary" data-action="add-ktopic" data-disc="${disc.id}">+ Add Topic</button></div></div>${disc.overviewNotes?`<p class="small muted mb-2">${esc(disc.overviewNotes)}</p>`:''}<div class="grid grid-2">${disc.topics.map(tp=>`<div class="card-soft"><div class="flex-between"><strong style="color:var(--pink-petal)">${esc(tp.title)}</strong><span class="badge badge-mauve">${esc(tp.status)}</span></div>${tp.resources?`<div class="small mt-1"><strong>Resources:</strong> ${esc(tp.resources)}</div>`:''}${tp.notes?`<div class="small muted mt-1">${esc(tp.notes)}</div>`:''}${tp.questions?`<div class="small mt-1" style="color:var(--caramel)"><strong>Questions:</strong> ${esc(tp.questions)}</div>`:''}${tp.connections?`<div class="small mt-1">🔗 ${esc(tp.connections)}</div>`:''}<div class="flex-row mt-2"><button class="btn btn-sm" data-action="edit-ktopic" data-disc="${disc.id}" data-id="${tp.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-ktopic" data-disc="${disc.id}" data-id="${tp.id}">✕</button></div></div>`).join('')||'<p class="muted">Add your first topic, book, or question here.</p>'}</div></div>
+      `;
+    },
+
+    communication() {
+      const c = STATE.communication, tab = getTab('comm','vocab');
+      return `
+        ${hero('Part V • Eloquence', 'Communication, Rhetoric & Writing', 'Expand vocabulary, log speaking practice, track filler words, and build analytical arguments.', `<button class="btn btn-primary" data-action="add-vocab">+ Word</button><button class="btn" data-action="add-speak">+ Speaking Log</button><button class="btn" data-action="add-write">+ Writing</button><button class="btn" data-action="add-arg">+ Argument</button>`)}
+        <div class="tabs">${[['vocab','Vocabulary'],['speaking','Speaking Logs'],['writing','Writing Samples'],['arguments','Arguments']].map(([id,l])=>`<button class="tab-btn ${tab===id?'active':''}" data-action="subtab" data-page="comm" data-tab="${id}">${l}</button>`).join('')}</div>
+        ${tab==='vocab'?`<div class="grid grid-3">${c.vocabulary.map(v=>`<div class="card"><div class="flex-between"><span class="serif" style="font-size:22px;color:var(--pink-petal);font-weight:700">${esc(v.word)}</span><span class="badge">${esc(v.pos)}</span></div><div class="small mt-1">${esc(v.meaning)}</div><div class="small muted mt-1" style="font-style:italic">“${esc(v.example)}”</div><div class="flex-between mt-2"><button class="btn btn-sm" data-action="tog-vocab" data-id="${v.id}">${v.used?'✓ Used':'Mark Used'}</button><button class="btn btn-sm btn-danger" data-action="del-comm" data-key="vocabulary" data-id="${v.id}">✕</button></div></div>`).join('')}</div>`:''}
+        ${tab==='speaking'?`<div class="card">${c.speakingLogs.map(s=>`<div class="list-item"><div><strong>${esc(s.topic)}</strong> <span class="badge">${esc(s.date)}</span> <span class="badge badge-cocoa">${esc(s.fillerRating)}</span><div class="small muted mt-1">${esc(s.notes)}</div></div><button class="btn btn-sm btn-danger" data-action="del-comm" data-key="speakingLogs" data-id="${s.id}">✕</button></div>`).join('')||'<p class="muted">No speaking logs yet.</p>'}</div>`:''}
+        ${tab==='writing'?`<div class="card">${c.writingSamples.map(w=>`<div class="list-item"><div><strong>${esc(w.title)}</strong> <span class="badge">${esc(w.style)}</span><div class="small muted mt-1">${esc(w.excerpt)}</div></div><button class="btn btn-sm btn-danger" data-action="del-comm" data-key="writingSamples" data-id="${w.id}">✕</button></div>`).join('')||'<p class="muted">No writing samples yet.</p>'}</div>`:''}
+        ${tab==='arguments'?`<div class="card">${c.arguments.map(a=>`<div class="list-item"><div><strong>${esc(a.claim)}</strong><div class="small mt-1">${esc(a.evidence)}</div><div class="small muted">Rebuttal: ${esc(a.counter)}</div></div><button class="btn btn-sm btn-danger" data-action="del-comm" data-key="arguments" data-id="${a.id}">✕</button></div>`).join('')||'<p class="muted">No argument exercises yet.</p>'}</div>`:''}
+      `;
+    },
+
+    social() {
+      const s = STATE.social;
+      return `
+        ${hero('Part V • Presence & Confidence', 'Social & Emotional Development', 'Emotional intelligence, boundaries, assertiveness, independent thinking, conflict poise, and meaningful friendships.', `<button class="btn btn-primary" data-action="add-soc-ch">+ Practical Challenge</button>`)}
+        <div class="grid grid-2 mb-3">${s.topics.map(tp=>`<div class="card"><div class="card-header"><div class="card-title">${esc(tp.name)}</div><span class="badge">${esc(tp.status)}</span></div><div class="small mb-1"><strong>Reflection:</strong> <span class="muted">${esc(tp.reflection||'Click edit to reflect.')}</span></div><div class="small mb-2"><strong>Practice:</strong> <span style="color:var(--pink-petal)">${esc(tp.challenge||'—')}</span></div><button class="btn btn-sm" data-action="edit-soc" data-id="${tp.id}">✎ Reflect</button></div>`).join('')}</div>
+        <div class="card"><div class="card-header"><div class="card-title">Practical Challenges Log</div><button class="btn btn-sm btn-primary" data-action="add-soc-ch">+ Log</button></div>${s.challenges.map(c=>`<div class="list-item ${c.done?'done':''}"><div class="flex-row"><button class="chk ${c.done?'checked':''}" data-action="tog-soc-ch" data-id="${c.id}">${c.done?'✓':''}</button><div><strong class="item-title">${esc(c.title)}</strong><div class="small muted">${esc(c.outcome)}</div></div></div><button class="btn btn-sm btn-danger" data-action="del-soc-ch" data-id="${c.id}">✕</button></div>`).join('')||'<p class="muted">Add a small real-world social courage challenge.</p>'}</div>
+      `;
+    },
+
+    finance() {
+      const f = STATE.finance;
+      const out = f.ledger.filter(x=>x.type==='Expense').reduce((s,x)=>s+Number(x.amount||0),0);
+      const sav = f.ledger.filter(x=>x.type==='Savings').reduce((s,x)=>s+Number(x.amount||0),0);
+      const inc = f.ledger.filter(x=>x.type==='Income').reduce((s,x)=>s+Number(x.amount||0),0);
+      return `
+        ${hero('Part V • Financial Mastery', 'Financial Literacy & Money Awareness', 'Master budgeting, banking, inflation, interest, taxes, investing concepts, negotiation, and the value of money.', `<button class="btn btn-primary" data-action="add-fin">+ Ledger Entry</button>`)}
+        <div class="grid grid-2 mb-3">
+          <div class="card"><div class="card-header"><div class="card-title">Cashflow Overview</div><button class="btn btn-sm btn-primary" data-action="add-fin">+ Entry</button></div>
+            <div class="grid grid-3 mb-2"><div class="card-soft"><div class="small muted">Income</div><div class="serif" style="font-size:22px;color:var(--success)">$${inc.toFixed(0)}</div></div><div class="card-soft"><div class="small muted">Saved</div><div class="serif" style="font-size:22px;color:var(--pink-petal)">$${sav.toFixed(0)}</div></div><div class="card-soft"><div class="small muted">Spent</div><div class="serif" style="font-size:22px;color:var(--caramel)">$${out.toFixed(0)}</div></div></div>
+            ${f.ledger.map(l=>`<div class="list-item"><div><strong>${esc(l.label)}</strong> <span class="badge">${esc(l.type)}</span> <span class="small muted">${esc(l.date)}</span></div><div class="flex-row"><span class="mono">$${Number(l.amount).toFixed(2)}</span><button class="btn btn-sm btn-danger" data-action="del-fin" data-id="${l.id}">✕</button></div></div>`).join('')}
+          </div>
+          <div class="card flex-between" style="flex-direction:column;justify-content:center"><div class="card-title mb-2">Where Money Goes</div>${renderDonutSVG([{value:sav||1,color:'#F4C9D6'},{value:out||1,color:'#A65E76'},{value:Math.max(0.5,inc-sav-out),color:'#C8A28B'}],`$${(out+sav).toFixed(0)}`,'tracked')}<div class="flex-row mt-2"><span class="badge">● Savings</span><span class="badge badge-mauve">● Expenses</span><span class="badge badge-cocoa">● Buffer</span></div></div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">15 Financial Literacy Topics (${f.topics.filter(t=>t.mastered).length}/${f.topics.length})</div></div><div class="grid grid-3">${f.topics.map(tp=>`<div class="card-soft"><div class="flex-between"><strong style="color:var(--pink-petal)">${esc(tp.name)}</strong><button class="chk ${tp.mastered?'checked':''}" data-action="tog-fin" data-id="${tp.id}">${tp.mastered?'✓':''}</button></div><div class="small muted mt-1">${esc(tp.reflection||'Add notes & resources.')}</div><button class="btn btn-sm mt-2" data-action="edit-fin" data-id="${tp.id}">✎ Notes</button></div>`).join('')}</div></div>
+      `;
+    },
+
+    culture(kind) {
+      const cfg = { reading:['Reading Journal','Books, covers, quotes & reflections.','+ Add Book'], film:['Film & Television','Watchlist, posters, characters & reviews.','+ Add Film/TV'], anime:['Anime Tracker','Series, episode progress & ratings.','+ Add Anime'], music:['Music Discovery','Artists, albums, playlists & discoveries.','+ Add Music'] }[kind];
+      const f = getTab(`f_${kind}`,'All'), sts = kind==='music'?['All','Artist','Album','Song','Playlist']:['All','Wishlist','Currently','Completed'];
+      const list = f==='All'?STATE[kind]:STATE[kind].filter(x=>x.status===f);
+      return `
+        ${hero('Part VI • Culture & Taste', cfg[0], cfg[1], `<button class="btn btn-primary" data-action="add-cult" data-kind="${kind}">${cfg[2]}</button>`)}
+        <div class="tabs">${sts.map(s=>`<button class="tab-btn ${f===s?'active':''}" data-action="subtab" data-page="f_${kind}" data-tab="${s}">${s}</button>`).join('')}</div>
+        <div class="grid grid-auto">${list.map(it=>`<div class="media-card">${it.image?`<img class="media-thumb-tall" src="${esc(it.image)}" alt="${esc(it.title)}"/>`:`<div class="media-thumb-tall" style="display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:20px;color:var(--pink-muted);padding:16px;text-align:center">${esc(it.title)}</div>`}<div class="media-body"><div class="flex-between"><span class="badge">${esc(it.status)}</span>${it.rating?`<span class="badge badge-cocoa">★ ${esc(it.rating)}/10</span>`:''}</div><div class="serif" style="font-size:20px;font-weight:700;color:var(--pink-petal)">${esc(it.title)}</div>${it.creator?`<div class="small muted">${esc(it.creator)} • ${esc(it.genre||'')}</div>`:''}${kind==='anime'?`<div class="flex-between small"><span>Ep ${it.epCurrent||0}/${it.epTotal||'?'}</span><button class="btn btn-sm" data-action="inc-ep" data-id="${it.id}">+1 Ep</button></div>`:''}${it.quotes?`<div class="small" style="font-style:italic">“${esc(it.quotes)}”</div>`:''}<div class="small muted">${esc(it.notes)}</div>${it.link?`<a class="btn btn-sm" href="${esc(it.link)}" target="_blank">↗ Link</a>`:''}<div class="flex-row mt-1"><button class="btn btn-sm" data-action="edit-cult" data-kind="${kind}" data-id="${it.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-arr" data-arr="${kind}" data-id="${it.id}">✕</button></div></div></div>`).join('')||'<div class="card"><p class="muted">No entries here yet.</p></div>'}</div>
+      `;
+    },
+
+    creativity() {
+      return `
+        ${hero('Part VII • Creative Expression', 'Hobbies & Creative Development', 'Painting, visual arts, creative writing, photography, and new creative projects.', `<button class="btn btn-primary" data-action="add-creat">+ Creative Project</button>`)}
+        <div class="grid grid-auto">${STATE.creativity.map(c=>`<div class="media-card">${c.image?`<img class="media-thumb" src="${esc(c.image)}" alt="${esc(c.title)}"/>`:''}<div class="media-body"><div class="flex-between"><span class="badge">${esc(c.medium)}</span><span class="small muted">${esc(c.date)}</span></div><div class="serif" style="font-size:20px;font-weight:700;color:var(--pink-petal)">${esc(c.title)}</div><div class="small muted">${esc(c.notes)}</div><div class="flex-row mt-1"><button class="btn btn-sm" data-action="edit-creat" data-id="${c.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-arr" data-arr="creativity" data-id="${c.id}">✕</button></div></div></div>`).join('')||'<div class="card"><p class="muted">Upload artwork, photography, or creative notes.</p></div>'}</div>
+      `;
+    },
+
+    lifestyle() {
+      const m = STATE.meta.selectedMonth || 0, day = STATE.meta.selectedDay || '2027-01-15', wb = STATE.lifestyle.wellbeing;
+      const dTasks = STATE.tasks.filter(t=>t.due===day), dEvs = STATE.events.filter(e=>e.date===day);
+      return `
+        ${hero('Part VII • Rhythm & Wellbeing', 'Calendar, Lifestyle & Wellbeing', 'Flexible planning, mood & sleep reflections, screen-time awareness, routines, and digital organisation.', `<button class="btn btn-primary" data-action="add-ev">+ Event</button><button class="btn" data-action="quick-task">+ Task</button><button class="btn" data-action="add-rout">+ Routine</button>`)}
+        <div class="month-strip">${SHORT_MONTHS.map((n,i)=>`<button class="month-tab ${m===i?'active':''}" data-action="set-m" data-m="${i}">${n}</button>`).join('')}</div>
+        <div class="grid grid-2 mb-3">
+          <div class="card"><div class="card-header"><div class="card-title">${MONTHS[m]} 2027</div><div class="card-subtitle">Click a day to inspect</div></div>${miniCal(m, true)}</div>
+          <div class="card"><div class="card-header"><div><div class="card-title">Day: ${esc(day)}</div><div class="card-subtitle">Flexible daily view</div></div><button class="btn btn-sm btn-primary" data-action="add-ev" data-date="${day}">+ Event</button></div>
+            ${dEvs.map(e=>`<div class="list-item"><div><strong>${esc(e.title)}</strong> <span class="badge">${esc(e.category)}</span><div class="small muted">${esc(e.notes)}</div></div><button class="btn btn-sm btn-danger" data-action="del-arr" data-arr="events" data-id="${e.id}">✕</button></div>`).join('')||'<p class="small muted mb-2">No events on this day.</p>'}
+            ${dTasks.map(taskRow).join('')||'<p class="small muted">No deadlines on this day.</p>'}
+          </div>
+        </div>
+        <div class="card mb-3"><div class="card-header"><div><div class="card-title">Mood, Sleep & Wellbeing</div><div class="card-subtitle">Consistency without guilt</div></div><button class="btn btn-sm btn-primary" data-action="edit-wb">✎ Update</button></div>
+          <div class="grid grid-4 mb-2"><div class="card-soft"><div class="small muted">Mood</div><div class="serif" style="font-size:23px;color:var(--pink-petal)">${esc(wb.mood)}</div></div><div class="card-soft"><div class="small muted">Sleep</div><div class="serif" style="font-size:23px;color:var(--pink-petal)">${wb.sleepHours}h</div></div><div class="card-soft"><div class="small muted">Water</div><div class="serif" style="font-size:23px;color:var(--pink-petal)">${wb.waterGlasses}/${wb.waterGoal}</div></div><div class="card-soft"><div class="small muted">Screen Time</div><div class="serif" style="font-size:23px;color:var(--caramel)">${wb.screenHours}h/d</div></div></div>
+          <div class="grid grid-2"><div class="card-soft">${renderSleepGaugeSVG(wb.sleepHours)}<div class="small muted" style="text-align:center">Movement: ${wb.movementMinutes}m • Energy: ${wb.energy}/5</div></div><div class="card-soft"><strong style="color:var(--pink-petal)">Wellbeing Reflection</strong><p class="small mt-1">${esc(wb.notes)}</p></div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">Gentle Routines</div><button class="btn btn-sm btn-primary" data-action="add-rout">+ Add</button></div>${STATE.lifestyle.routines.map(r=>`<div class="list-item ${r.doneToday?'done':''}"><div class="flex-row"><button class="chk ${r.doneToday?'checked':''}" data-action="tog-rout" data-id="${r.id}">${r.doneToday?'✓':''}</button><span class="item-title">${esc(r.title)}</span></div><button class="btn btn-sm btn-danger" data-action="del-life" data-key="routines" data-id="${r.id}">✕</button></div>`).join('')}</div>
+          <div class="card"><div class="card-header"><div class="card-title">Digital Organisation</div><button class="btn btn-sm btn-primary" data-action="add-dig">+ Add</button></div>${STATE.lifestyle.digitalOrgChecklist.map(d=>`<div class="list-item ${d.done?'done':''}"><div class="flex-row"><button class="chk ${d.done?'checked':''}" data-action="tog-dig" data-id="${d.id}">${d.done?'✓':''}</button><span class="item-title">${esc(d.title)}</span></div><button class="btn btn-sm btn-danger" data-action="del-life" data-key="digitalOrgChecklist" data-id="${d.id}">✕</button></div>`).join('')}</div>
+        </div>
+      `;
+    },
+
+    manifestation() {
+      const mf = STATE.manifestation, tab = getTab('manif','goals');
+      return `
+        ${hero('Part VIII • Intention & Vision', 'Dedicated Manifestation Sanctuary', 'Desired outcomes, vision board collage, scripting journal, visualisation notes, and soulful practices.', `<button class="btn btn-primary" data-action="add-mgoal">+ Goal</button><button class="btn" data-action="add-vimg">+ Vision Image</button><button class="btn" data-action="add-script">+ Scripting</button>`, 'manifest-hero')}
+        <div class="tabs">${[['goals','Goals'],['board','Vision Board'],['scripting','Scripting'],['routines','Routines & Tools']].map(([id,l])=>`<button class="tab-btn ${tab===id?'active':''}" data-action="subtab" data-page="manif" data-tab="${id}">${l}</button>`).join('')}</div>
+        ${tab==='goals'?`<div class="grid grid-2">${mf.goals.map(g=>`<div class="card">${g.image?`<img class="media-thumb mb-2" style="border-radius:10px" src="${esc(g.image)}"/>`:''}<div class="card-title">${esc(g.outcome)}</div><div class="small mt-1"><strong>Why:</strong> ${esc(g.why)}</div><div class="small mt-1" style="color:var(--pink-petal);font-style:italic">“${esc(g.affirmations)}”</div><div class="small muted mt-1">${esc(g.practices)} ${g.apps?`• ${esc(g.apps)}`:''}</div><div class="flex-row mt-2"><button class="btn btn-sm" data-action="edit-mgoal" data-id="${g.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-manif" data-key="goals" data-id="${g.id}">✕</button></div></div>`).join('')}</div>`:''}
+        ${tab==='board'?`<div class="grid grid-auto">${mf.visionBoard.map(v=>`<div class="media-card"><img class="media-thumb" src="${esc(v.image)}"/><div class="media-body"><strong style="color:var(--pink-petal)">${esc(v.caption)}</strong><button class="btn btn-sm btn-danger" data-action="del-manif" data-key="visionBoard" data-id="${v.id}">Remove</button></div></div>`).join('')||'<div class="card"><p class="muted">Upload vision board imagery.</p></div>'}</div>`:''}
+        ${tab==='scripting'?`<div class="card">${mf.scripting.map(s=>`<div class="list-item"><div><strong style="color:var(--pink-petal)">${esc(s.title)}</strong> <span class="badge">${esc(s.date)}</span><div class="small mt-1" style="white-space:pre-line">${esc(s.body)}</div></div><button class="btn btn-sm btn-danger" data-action="del-manif" data-key="scripting" data-id="${s.id}">✕</button></div>`).join('')||'<p class="muted">Write present-tense scripting entries.</p>'}</div>`:''}
+        ${tab==='routines'?`<div class="grid grid-2"><div class="card"><div class="card-header"><div class="card-title">Practices</div><button class="btn btn-sm btn-primary" data-action="add-mrout">+ Add</button></div>${mf.routines.map(r=>`<div class="list-item ${r.done?'done':''}"><div class="flex-row"><button class="chk ${r.done?'checked':''}" data-action="tog-mrout" data-id="${r.id}">${r.done?'✓':''}</button><span class="item-title">${esc(r.title)}</span></div><button class="btn btn-sm btn-danger" data-action="del-manif" data-key="routines" data-id="${r.id}">✕</button></div>`).join('')}</div><div class="card"><div class="card-header"><div class="card-title">Apps & Resources</div><button class="btn btn-sm btn-primary" data-action="add-mres">+ Add</button></div>${mf.resources.map(r=>`<div class="list-item"><div><strong>${esc(r.name)}</strong><div class="small muted">${esc(r.notes)}</div></div><button class="btn btn-sm btn-danger" data-action="del-manif" data-key="resources" data-id="${r.id}">✕</button></div>`).join('')||'<p class="muted">Save meditation apps & resources.</p>'}</div></div>`:''}
+      `;
+    },
+
+    wishlist() {
+      const cf = getTab('wl_cat','All'), sf = getTab('wl_st','All');
+      const items = STATE.wishlist.filter(w => (cf==='All'||w.category===cf) && (sf==='All'||w.status===sf));
+      return `
+        ${hero('Part VIII • Curated Aesthetics', 'Visual Wishlist Gallery', 'Every wishlist card carries its own photograph—books, tech, stationery, wardrobe, decor & experiences.', `<button class="btn btn-primary" data-action="add-wl">+ Add Wishlist Item (with Photo)</button><button class="btn" data-action="edit-wl-cats">✎ Categories</button>`)}
+        <div class="flex-between mb-2"><div class="tabs" style="margin:0;border:none;padding:0">${['All',...STATE.wishlistCategories].map(c=>`<button class="tab-btn ${cf===c?'active':''}" data-action="subtab" data-page="wl_cat" data-tab="${esc(c)}">${esc(c)}</button>`).join('')}</div><select style="width:auto;min-width:170px" data-action="wl-st">${['All','wanted','considering','acquired','no longer interested'].map(s=>`<option value="${s}" ${sf===s?'selected':''}>Status: ${s}</option>`).join('')}</select></div>
+        <div class="grid grid-auto mt-2">${items.map(w=>`<div class="media-card"><img class="media-thumb" src="${esc(w.image)}" alt="${esc(w.name)}"/><div class="media-body"><div class="flex-between"><span class="badge">${esc(w.category)}</span><span class="badge ${w.status==='acquired'?'badge-success':w.priority==='High'?'badge-warn':'badge-mauve'}">${esc(w.status)}</span></div><div class="serif" style="font-size:21px;font-weight:700;color:var(--pink-petal)">${esc(w.name)}</div><div class="small muted">${esc(w.description)}</div><div class="flex-between small"><span>Priority: <strong>${esc(w.priority)}</strong></span>${w.price?`<span class="mono" style="color:var(--caramel)">${esc(w.price)}</span>`:''}</div>${w.notes?`<div class="small muted">${esc(w.notes)}</div>`:''}<div class="flex-row mt-1">${w.link?`<a class="btn btn-sm" href="${esc(w.link)}" target="_blank">↗ Link</a>`:''}<button class="btn btn-sm" data-action="mv-wl" data-id="${w.id}" data-dir="-1">◀</button><button class="btn btn-sm" data-action="mv-wl" data-id="${w.id}" data-dir="1">▶</button><button class="btn btn-sm" data-action="edit-wl" data-id="${w.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-arr" data-arr="wishlist" data-id="${w.id}">✕</button></div></div></div>`).join('')||'<div class="card"><p class="muted">No wishlist items yet—click "+ Add Wishlist Item (with Photo)" to begin!</p></div>'}</div>
+      `;
+    },
+
+    journals() {
+      const tab = getTab('journals','personal'), q = (getTab('jq','')||'').toLowerCase();
+      const pers = STATE.journals.personal.filter(e=>!q||(e.title+e.body+(e.tags||'')).toLowerCase().includes(q));
+      const res = STATE.journals.researchIndex.filter(e=>!q||(e.project+e.question+e.observations).toLowerCase().includes(q));
+      return `
+        ${hero('Part IX • Thought & Inquiry', '2027 Journaling Hub', 'Personal reflections & Research Journal Index—digitally or referencing your physical notebooks.', `<button class="btn btn-primary" data-action="add-pj">+ Personal Entry</button><button class="btn" data-action="add-rj">+ Research Index Entry</button>`)}
+        <div class="flex-between mb-2"><div class="tabs" style="margin:0;border:none;padding:0"><button class="tab-btn ${tab==='personal'?'active':''}" data-action="subtab" data-page="journals" data-tab="personal">Personal (${STATE.journals.personal.length})</button><button class="tab-btn ${tab==='research'?'active':''}" data-action="subtab" data-page="journals" data-tab="research">Research Index (${STATE.journals.researchIndex.length})</button></div><input style="max-width:250px" placeholder="Search journals..." value="${esc(q)}" data-action="j-search"/></div>
+        ${tab==='personal'?`<div class="grid grid-2 mt-2">${pers.map(j=>`<div class="card"><div class="flex-between"><span class="badge">${esc(j.date)}</span><div class="flex-row">${j.physicalRef?`<span class="badge badge-cocoa">📓 ${esc(j.physicalRef)}</span>`:''}<button class="btn btn-sm" data-action="fav-pj" data-id="${j.id}">${j.fav?'★':'☆'}</button></div></div><div class="serif mt-1" style="font-size:22px;color:var(--pink-petal);font-weight:700">${esc(j.title)}</div><div class="small mt-1" style="white-space:pre-line">${esc(j.body)}</div>${j.tags?`<div class="small muted mt-1"># ${esc(j.tags)}</div>`:''}<div class="flex-row mt-2"><button class="btn btn-sm" data-action="edit-pj" data-id="${j.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-j" data-kind="personal" data-id="${j.id}">✕</button></div></div>`).join('')||'<div class="card"><p class="muted">Write freely whenever you wish.</p></div>'}</div>`:`<div class="grid grid-2 mt-2">${res.map(r=>`<div class="card"><div class="flex-between"><span class="badge badge-mauve">${esc(r.project)}</span><span class="small muted">${esc(r.date)}</span></div><div class="serif mt-1" style="font-size:20px;color:var(--pink-petal);font-weight:700">${esc(r.question)}</div><div class="small mt-1"><strong>Sources:</strong> ${esc(r.sources)}</div><div class="small muted mt-1">${esc(r.observations)}</div>${r.followup?`<div class="small mt-1" style="color:var(--caramel)">Follow-up: ${esc(r.followup)}</div>`:''}${r.physicalRef?`<div class="small muted">📓 ${esc(r.physicalRef)}</div>`:''}<button class="btn btn-sm btn-danger mt-2" data-action="del-j" data-kind="researchIndex" data-id="${r.id}">✕</button></div>`).join('')||'<div class="card"><p class="muted">Log research questions, sources, and hypotheses here.</p></div>'}</div>`}
+      `;
+    },
+
+    binder() {
+      const vb = STATE.visionBinder, av = getTab('binder_v','opening'), mIdx = av.startsWith('m') ? Number(av.slice(1)) : null;
+      const ch = mIdx!==null ? vb.months[mIdx] : null;
+      const mFields = [['priorities','Main Priorities'],['academicGoals','Academic Goals'],['researchMilestones','Research Milestones'],['tumarMilestones','Project Tumar Milestones'],['intellectualGoals','Intellectual Goals'],['personalDevGoals','Personal Dev Goals']];
+      return `
+        ${hero('Part IX • Editorial Annual System', 'Digital 2027 Vision Binder', 'Your dark-espresso editorial scrapbook: 2027 vision, identity, letter to future self, visual collage, and 12 connected monthly chapters.', `<button class="btn btn-primary" data-action="edit-vb">✎ Edit 2027 Vision</button><button class="btn" data-action="add-agoal">+ Annual Goal</button><button class="btn" data-action="add-collage">+ Collage Image</button>`)}
+        <div class="month-strip"><button class="month-tab ${av==='opening'?'active':''}" data-action="subtab" data-page="binder_v" data-tab="opening">✨ Opening</button><button class="month-tab ${av==='overview'?'active':''}" data-action="subtab" data-page="binder_v" data-tab="overview">🧭 Annual Overview</button>${SHORT_MONTHS.map((m,i)=>`<button class="month-tab ${av===('m'+i)?'active':''}" data-action="subtab" data-page="binder_v" data-tab="m${i}">${m}</button>`).join('')}</div>
+        ${av==='opening'?`
+          <div class="grid grid-2 mb-3">
+            <div class="card"><div class="card-header"><div class="card-title">2027 Vision & Identity</div><button class="btn btn-sm" data-action="edit-vb">✎</button></div><div class="mb-2"><strong>Vision:</strong><p class="small muted">${esc(vb.vision2027)}</p></div><div class="mb-2"><strong>Ideal Identity:</strong><p class="small muted">${esc(vb.idealIdentity)}</p></div><div class="mb-2"><strong>Intentions:</strong><p class="small muted">${esc(vb.intentions)}</p></div><p class="serif" style="font-size:19px;color:var(--pink-petal);font-style:italic">“${esc(vb.affirmations)}”</p></div>
+            <div class="card"><div class="card-header"><div class="card-title">Letter to My Future Self</div><button class="btn btn-sm" data-action="edit-letter">✎ Write</button></div><p class="small" style="white-space:pre-line">${esc(vb.letterToFutureSelf||'Write a letter to your December 2027 self...')}</p></div>
+          </div>
+          <div class="card mb-3"><div class="card-header"><div class="card-title">Annual Goals</div><button class="btn btn-sm btn-primary" data-action="add-agoal">+ Goal</button></div><div class="grid grid-2">${vb.annualGoals.map(g=>`<div class="card-soft"><div class="flex-between"><strong>${esc(g.title)}</strong><span class="badge">${esc(g.area)} • ${g.progress}%</span></div><div class="progress-track mt-1 mb-2"><div class="progress-fill" style="width:${g.progress}%"></div></div><div class="flex-row"><button class="btn btn-sm" data-action="edit-agoal" data-id="${g.id}">✎</button><button class="btn btn-sm btn-danger" data-action="del-agoal" data-id="${g.id}">✕</button></div></div>`).join('')}</div></div>
+          <div class="card"><div class="card-header"><div class="card-title">2027 Visual Collage</div><button class="btn btn-sm btn-primary" data-action="add-collage">+ Image</button></div><div class="grid grid-auto">${vb.collage.map(c=>`<div class="media-card"><img class="media-thumb" src="${esc(c.image)}"/><div class="media-body"><div class="small">${esc(c.caption)}</div><button class="btn btn-sm btn-danger" data-action="del-col" data-id="${c.id}">Remove</button></div></div>`).join('')||'<p class="muted">Upload imagery for your 2027 cover collage.</p>'}</div></div>
+        `:''}
+        ${av==='overview'?`<div class="card"><div class="card-header"><div class="card-title">12-Month Connected Overview</div></div><div class="grid grid-3">${vb.months.map(m=>{ const all=[...m.priorities,...m.academicGoals,...m.researchMilestones,...m.tumarMilestones,...m.intellectualGoals,...m.personalDevGoals]; const dn=all.filter(x=>x.done).length; return `<div class="card-soft" style="cursor:pointer" data-action="subtab" data-page="binder_v" data-tab="m${m.monthIndex}"><div class="flex-between"><strong class="serif" style="font-size:20px;color:var(--pink-petal)">${m.name}</strong><span class="badge">${dn}/${all.length}</span></div><div class="small muted mt-1">${esc(m.theme||'Set monthly theme')}</div><div class="progress-track mt-2"><div class="progress-fill" style="width:${all.length?Math.round(dn/all.length*100):0}%"></div></div></div>`; }).join('')}</div></div>`:''}
+        ${ch?`
+          <div class="card mb-3"><div class="card-header"><div><div class="card-title">${ch.name} 2027 Chapter</div><div class="card-subtitle">Theme: ${esc(ch.theme||'—')}</div></div><button class="btn btn-sm btn-primary" data-action="edit-mmeta" data-m="${ch.monthIndex}">✎ Edit Chapter</button></div>
+            <div class="grid grid-2"><div class="small"><strong>Vision:</strong> <span class="muted">${esc(ch.vision||'—')}</span><br><strong>Manifestation:</strong> <span style="color:var(--pink-petal)">${esc(ch.manifestationIntentions||'—')}</span><br><strong>Culture Plan:</strong> <span class="muted">${esc(ch.culturePlan||'—')}</span></div><div class="small"><strong>Important Dates:</strong> <span class="muted">${esc(ch.importantDates||'—')}</span><br><strong>Reflections:</strong> <span class="muted">${esc(ch.reflections||'—')}</span></div></div>
+          </div>
+          <div class="grid grid-2">${mFields.map(([f,lbl])=>`<div class="card"><div class="card-header"><div class="card-title" style="font-size:18px">${lbl}</div><button class="btn btn-sm btn-primary" data-action="add-mgoal2" data-m="${ch.monthIndex}" data-field="${f}">+ Add</button></div>${ch[f].map(g=>`<div class="list-item ${g.done?'done':''}"><div class="flex-row" style="flex:1"><button class="chk ${g.done?'checked':''}" data-action="tog-mgoal2" data-m="${ch.monthIndex}" data-field="${f}" data-id="${g.id}">${g.done?'✓':''}</button><span class="item-title">${esc(g.text)}</span></div><div class="flex-row"><button class="btn btn-sm" data-action="mv-mgoal" data-m="${ch.monthIndex}" data-field="${f}" data-id="${g.id}">⇄ Move</button><button class="btn btn-sm btn-danger" data-action="del-mgoal2" data-m="${ch.monthIndex}" data-field="${f}" data-id="${g.id}">✕</button></div></div>`).join('')||'<p class="small muted">No items yet.</p>'}</div>`).join('')}</div>
+        `:''}
+      `;
+    },
+
+    achievements() {
+      const tab = getTab('ach_tab','achievements');
+      return `
+        ${hero('Part X • Milestones & Keepsakes', 'Achievements & 2027 Memories', 'Academic awards, certificates, competitions, plus favourite photographs, places visited, and conversations.', `<button class="btn btn-primary" data-action="add-ach">+ Achievement</button><button class="btn" data-action="add-mem">+ 2027 Memory</button>`)}
+        <div class="tabs"><button class="tab-btn ${tab==='achievements'?'active':''}" data-action="subtab" data-page="ach_tab" data-tab="achievements">🏆 Achievements (${STATE.achievements.length})</button><button class="tab-btn ${tab==='memories'?'active':''}" data-action="subtab" data-page="ach_tab" data-tab="memories">📸 Memories (${STATE.memories.length})</button></div>
+        ${tab==='achievements'?`<div class="grid grid-auto">${STATE.achievements.map(a=>`<div class="media-card">${a.image?`<img class="media-thumb" src="${esc(a.image)}"/>`:''}<div class="media-body"><div class="flex-between"><span class="badge">${esc(a.category)}</span><span class="small muted">${esc(a.date)}</span></div><div class="serif" style="font-size:20px;color:var(--pink-petal);font-weight:700">${esc(a.title)}</div><div class="small muted">${esc(a.notes)}</div><button class="btn btn-sm btn-danger mt-1" data-action="del-arr" data-arr="achievements" data-id="${a.id}">✕</button></div></div>`).join('')||'<div class="card"><p class="muted">Log your awards and milestones here.</p></div>'}</div>`:`<div class="grid grid-auto">${STATE.memories.map(m=>`<div class="media-card">${m.image?`<img class="media-thumb" src="${esc(m.image)}"/>`:''}<div class="media-body"><div class="flex-between"><span class="badge badge-mauve">${esc(m.category)}</span><span class="small muted">${esc(m.date)}</span></div><div class="serif" style="font-size:20px;color:var(--pink-petal);font-weight:700">${esc(m.title)}</div>${m.place?`<div class="small">📍 ${esc(m.place)}</div>`:''}<div class="small muted">${esc(m.notes)}</div><button class="btn btn-sm btn-danger mt-1" data-action="del-arr" data-arr="memories" data-id="${m.id}">✕</button></div></div>`).join('')||'<div class="card"><p class="muted">Capture your favourite 2027 memories.</p></div>'}</div>`}
+      `;
+    },
+
+    reviews() {
+      const f = getTab('rev_f','All'), list = f==='All'?STATE.reviews:STATE.reviews.filter(r=>r.type===f);
+      return `
+        ${hero('Part X • Perspective', 'Reflections & Periodic Reviews', 'Weekly, Monthly, Quarterly, Mid-Year, and Final 2027 Year-in-Review.', `<button class="btn btn-primary" data-action="add-rev">+ New Review</button>`)}
+        <div class="tabs">${['All','Weekly','Monthly','Quarterly','Mid-Year','2027 Year-in-Review'].map(t=>`<button class="tab-btn ${f===t?'active':''}" data-action="subtab" data-page="rev_f" data-tab="${t}">${t}</button>`).join('')}</div>
+        <div class="grid grid-2">${list.map(r=>`<div class="card"><div class="flex-between"><span class="badge">${esc(r.type)}</span><span class="small muted">${esc(r.period)}</span></div><div class="serif mt-1" style="font-size:22px;color:var(--pink-petal);font-weight:700">${esc(r.title)}</div><div class="small mt-2"><strong>Achievements:</strong> <span class="muted">${esc(r.wins)}</span></div><div class="small mt-1"><strong>Lessons:</strong> <span class="muted">${esc(r.lessons)}</span></div><div class="small mt-1" style="color:var(--pink-petal)"><strong>Next Priorities:</strong> ${esc(r.next)}</div><button class="btn btn-sm btn-danger mt-2" data-action="del-arr" data-arr="reviews" data-id="${r.id}">✕</button></div>`).join('')||'<div class="card"><p class="muted">Add a weekly, monthly, quarterly, or year-end review.</p></div>'}</div>
+      `;
+    }
+  };
+
+  function renderSidebar() {
+    document.getElementById('sidebar-nav').innerHTML = NAV_GROUPS.map(g => `<div class="nav-group"><div class="nav-group-label">${esc(g.label)}</div>${g.items.map(it=>`<button class="nav-item ${CURRENT_PAGE===it.id?'active':''}" data-nav="${it.id}"><span class="nav-icon">${it.icon}</span><span>${esc(it.label)}</span></button>`).join('')}</div>`).join('');
+    document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    const cur = NAV_GROUPS.flatMap(g=>g.items).find(i=>i.id===CURRENT_PAGE);
+    document.getElementById('topbar-title').textContent = cur ? `${cur.icon} ${cur.label}` : '2027 Headquarters';
+  }
+
+  function render() {
+    renderSidebar();
+    const m = document.getElementById('main-content');
+    m.innerHTML = ['reading','film','anime','music'].includes(CURRENT_PAGE) ? VIEWS.culture(CURRENT_PAGE) : (VIEWS[CURRENT_PAGE] || VIEWS.home)();
+  }
+
+  function openSearch() {
+    openModal('Global 2027 Search', `<input id="gs-inp" placeholder="Search tasks, subjects, Tumar, knowledge, wishlist, journals..." autofocus/><div id="gs-res" class="mt-2"></div>`, box => {
+      const inp = box.querySelector('#gs-inp'), res = box.querySelector('#gs-res');
+      const run = () => {
+        const q = inp.value.trim().toLowerCase();
+        if (!q) { res.innerHTML = '<p class="small muted">Type to search across every section.</p>'; return; }
+        const hits = [];
+        STATE.tasks.forEach(t => (t.title+t.domain).toLowerCase().includes(q) && hits.push(['home','Task',t.title]));
+        STATE.academics.subjects.forEach(s => s.name.toLowerCase().includes(q) && hits.push(['academics','Subject',s.name]));
+        STATE.research.opportunities.forEach(o => o.name.toLowerCase().includes(q) && hits.push(['research','Research',o.name]));
+        STATE.tumar.features.forEach(f => (f.name+f.description).toLowerCase().includes(q) && hits.push(['tumar','Tumar',f.name]));
+        STATE.knowledge.forEach(d => d.topics.forEach(tp => (tp.title+tp.notes).toLowerCase().includes(q) && hits.push(['knowledge',d.name,tp.title])));
+        STATE.wishlist.forEach(w => (w.name+w.description).toLowerCase().includes(q) && hits.push(['wishlist','Wishlist',w.name]));
+        STATE.journals.personal.forEach(j => (j.title+j.body).toLowerCase().includes(q) && hits.push(['journals','Journal',j.title]));
+        STATE.reading.forEach(b => (b.title+b.creator).toLowerCase().includes(q) && hits.push(['reading','Book',b.title]));
+        res.innerHTML = hits.length ? hits.slice(0,25).map(([p,t,ttl])=>`<div class="list-item" style="cursor:pointer" data-action="s-jump" data-page="${p}"><span>${esc(ttl)}</span><span class="badge">${esc(t)}</span></div>`).join('') : '<p class="small muted">No matches found.</p>';
+      };
+      inp.oninput = run; run();
+    });
+  }
+
+  function openBackup() {
+    const kb = Math.round(JSON.stringify(STATE).length / 1024);
+    openModal('Data Storage & Backup Center', `
+      <div class="card-soft mb-2"><strong style="color:var(--pink-petal)">Automatic Private Persistence</strong><p class="small muted mt-1">All notes, grades, Project Tumar plans, and uploaded photos save automatically into your browser's local <strong>IndexedDB</strong> (<code>Planner2027DB</code>). Current size: <strong>~${kb} KB</strong>.</p></div>
+      <div class="flex-row mb-2"><button class="btn btn-primary" id="exp-btn">⬇ Download Full Backup (.json)</button><label class="btn" style="margin:0;text-transform:none;letter-spacing:0">⬆ Restore Backup (.json)<input type="file" accept=".json,application/json" id="imp-inp" style="display:none"/></label></div>
+    `, box => {
+      box.querySelector('#exp-btn').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(STATE,null,2)],{type:'application/json'}));
+        a.download = `2027-planner-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); toast('Backup downloaded');
+      };
+      box.querySelector('#imp-inp').onchange = e => {
+        const f = e.target.files[0]; if(!f) return;
+        const r = new FileReader();
+        r.onload = ev => { try { STATE = deepMerge(JSON.parse(ev.target.result), createDefaultData()); closeModal(); commit(); toast('Backup restored!'); } catch { alert('Invalid backup file.'); } };
+        r.readAsText(f);
+      };
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) { CURRENT_PAGE = nav.dataset.nav; document.getElementById('sidebar').classList.remove('open'); render(); return; }
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const act = el.dataset.action, id = el.dataset.id;
+
+    switch (act) {
+      case 'goto': CURRENT_PAGE = el.dataset.page; render(); break;
+      case 's-jump': CURRENT_PAGE = el.dataset.page; closeModal(); render(); break;
+      case 'open-search': openSearch(); break;
+      case 'open-backup': openBackup(); break;
+      case 'subtab': setTab(el.dataset.page, el.dataset.tab); break;
+      case 'prev-m': STATE.meta.selectedMonth = (STATE.meta.selectedMonth+11)%12; commit(true); break;
+      case 'next-m': STATE.meta.selectedMonth = (STATE.meta.selectedMonth+1)%12; commit(true); break;
+      case 'set-m': STATE.meta.selectedMonth = Number(el.dataset.m); commit(true); break;
+      case 'select-day': STATE.meta.selectedDay = el.dataset.date; commit(true); break;
+      case 'goto-day': STATE.meta.selectedDay = el.dataset.date; CURRENT_PAGE = 'lifestyle'; render(); break;
+      case 'del-arr': STATE[el.dataset.arr] = STATE[el.dataset.arr].filter(x=>x.id!==id); commit(); break;
+
+      case 'quick-task':
+      case 'quick-task-tumar':
+        openFormModal('New Task / Deadline', [
+          {name:'title',label:'Task Title',req:true},
+          {name:'domain',label:'Section',type:'select',options:['General','Academics','Research','Project Tumar','Lifestyle','Personal Dev'],val:act==='quick-task-tumar'?'Project Tumar':'General'},
+          {name:'priority',label:'Priority',type:'select',options:['High','Medium','Low'],val:'Medium'},
+          {name:'due',label:'Due Date',type:'date'}
+        ], d => STATE.tasks.unshift({id:uid(),...d,done:false}));
+        break;
+      case 'toggle-task': { const t=STATE.tasks.find(x=>x.id===id); if(t){t.done=!t.done; commit();} break; }
+      case 'del-task': STATE.tasks = STATE.tasks.filter(x=>x.id!==id); commit(); break;
+      case 'edit-aff':
+        openFormModal('Edit Headquarters Header & Affirmation', [
+          {name:'ownerName',label:'Headquarters Title',val:STATE.meta.ownerName},
+          {name:'affirmation',label:'Affirmation / Quote',type:'textarea',val:STATE.meta.affirmation}
+        ], d => { STATE.meta.ownerName=d.ownerName; STATE.meta.affirmation=d.affirmation; });
+        break;
+
+      case 'add-subject':
+      case 'edit-subject': {
+        const ex = act==='edit-subject' ? STATE.academics.subjects.find(x=>x.id===id) : null;
+        openFormModal(ex?'Edit Subject':'Add Subject', [
+          {name:'name',label:'Subject Name',req:true,val:ex?.name},
+          {name:'currentGrade',label:'Current Grade (/5.0)',type:'number',step:'0.1',min:0,max:5,val:ex?.currentGrade??5.0},
+          {name:'targetGrade',label:'Target Grade',type:'number',step:'0.1',min:0,max:5,val:ex?.targetGrade??5.0},
+          {name:'mastery',label:'Topic Mastery (%)',type:'number',min:0,max:100,val:ex?.mastery??60},
+          {name:'olympiad',label:'Olympiad Track?',type:'select',options:['No','Yes'],val:ex?.olympiad?'Yes':'No'},
+          {name:'notes',label:'Notes',type:'textarea',val:ex?.notes}
+        ], d => {
+          const obj = {id:ex?ex.id:uid(),name:d.name,currentGrade:Number(d.currentGrade),targetGrade:Number(d.targetGrade),mastery:Number(d.mastery),olympiad:d.olympiad==='Yes',notes:d.notes};
+          if(ex){const i=STATE.academics.subjects.findIndex(x=>x.id===ex.id);STATE.academics.subjects[i]=obj;} else STATE.academics.subjects.push(obj);
+        });
+        break;
+      }
+      case 'add-assess':
+        openFormModal('Add Exam / Assignment', [
+          {name:'title',label:'Title',req:true},
+          {name:'subject',label:'Subject',type:'select',options:STATE.academics.subjects.map(s=>s.name)},
+          {name:'type',label:'Type',type:'select',options:['Exam','Assignment','Olympiad','Quiz']},
+          {name:'date',label:'Date',type:'date'},
+          {name:'status',label:'Status',type:'select',options:['Upcoming','In Progress','Graded']},
+          {name:'score',label:'Score (optional)'}, {name:'maxScore',label:'Max Score',val:'100'}
+        ], d => STATE.academics.assessments.unshift({id:uid(),...d}));
+        break;
+      case 'add-study':
+        openFormModal('Log Study Session', [
+          {name:'subject',label:'Subject',type:'select',options:STATE.academics.subjects.map(s=>s.name)},
+          {name:'date',label:'Date',type:'date',val:'2027-01-15'},
+          {name:'topic',label:'Topic',req:true},
+          {name:'minutes',label:'Minutes',type:'number',val:45},
+          {name:'reflection',label:'Reflection',type:'textarea'}
+        ], d => STATE.academics.studyLogs.unshift({id:uid(),...d,minutes:Number(d.minutes)}));
+        break;
+      case 'add-concept':
+        openFormModal('Add Difficult Concept', [
+          {name:'subject',label:'Subject',type:'select',options:STATE.academics.subjects.map(s=>s.name)},
+          {name:'concept',label:'Concept',req:true},
+          {name:'confusion',label:'Point of Confusion',type:'textarea'},
+          {name:'resolution',label:'Clear Resolution',type:'textarea'}
+        ], d => STATE.academics.concepts.unshift({id:uid(),...d,mastered:false}));
+        break;
+      case 'tog-concept': { const c=STATE.academics.concepts.find(x=>x.id===id); if(c){c.mastered=!c.mastered; commit();} break; }
+      case 'add-mistake':
+        openFormModal('Log Mistake & Correction', [
+          {name:'subject',label:'Subject',type:'select',options:STATE.academics.subjects.map(s=>s.name)},
+          {name:'source',label:'Source'}, {name:'mistake',label:'Mistake Made',type:'textarea',req:true},
+          {name:'correction',label:'Exact Correction',type:'textarea',req:true}
+        ], d => STATE.academics.mistakes.unshift({id:uid(),...d}));
+        break;
+      case 'add-acad-rev':
+        openFormModal('Monthly Academic Review', [
+          {name:'month',label:'Month',type:'select',options:MONTHS},
+          {name:'rating',label:'Rating / Confidence',val:'9/10'},
+          {name:'wins',label:'Academic Wins',type:'textarea'},
+          {name:'focus',label:'Next Focus',type:'textarea'}
+        ], d => STATE.academics.monthlyReviews.unshift({id:uid(),...d}));
+        break;
+      case 'del-acad': STATE.academics[el.dataset.key]=STATE.academics[el.dataset.key].filter(x=>x.id!==id); commit(); break;
+
+      case 'edit-haep': {
+        const h=STATE.research.haep;
+        openFormModal('Edit HAEP Blueprint', [
+          {name:'title',label:'Title',val:h.title,req:true},
+          {name:'status',label:'Status',type:'select',options:['Brainstorming','Researching','Outlining','Drafting','Polishing','Submitted'],val:h.status},
+          {name:'deadline',label:'Deadline',type:'date',val:h.deadline},
+          {name:'currentWords',label:'Current Words',type:'number',val:h.currentWords},
+          {name:'wordTarget',label:'Target Words',type:'number',val:h.wordTarget},
+          {name:'researchQuestion',label:'Research Question',type:'textarea',val:h.researchQuestion},
+          {name:'thesis',label:'Thesis',type:'textarea',val:h.thesis},
+          {name:'notes',label:'Grand Prize Notes',type:'textarea',val:h.notes}
+        ], d => Object.assign(STATE.research.haep,{...d,currentWords:Number(d.currentWords),wordTarget:Number(d.wordTarget)}));
+        break;
+      }
+      case 'add-haep-ms': { const t=prompt('HAEP milestone:'); if(t){STATE.research.haep.milestones.push({id:uid(),title:t,done:false}); commit();} break; }
+      case 'tog-haep-ms': { const m=STATE.research.haep.milestones.find(x=>x.id===id); if(m){m.done=!m.done; commit();} break; }
+      case 'del-haep-ms': STATE.research.haep.milestones=STATE.research.haep.milestones.filter(x=>x.id!==id); commit(); break;
+      case 'add-opp':
+      case 'edit-opp': {
+        const ex = act==='edit-opp'?STATE.research.opportunities.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Opportunity':'Add Opportunity', [
+          {name:'name',label:'Name',req:true,val:ex?.name}, {name:'type',label:'Type',val:ex?.type||'Competition'},
+          {name:'deadline',label:'Deadline',type:'date',val:ex?.deadline},
+          {name:'status',label:'Status',type:'select',options:['Researching','Active','Submitted','Interview','Accepted','Archived'],val:ex?.status||'Active'},
+          {name:'link',label:'Link',type:'url',val:ex?.link},
+          {name:'requirements',label:'Requirements',type:'textarea',val:ex?.requirements},
+          {name:'notes',label:'Notes',type:'textarea',val:ex?.notes}
+        ], d => { const obj={id:ex?ex.id:uid(),...d}; if(ex){const i=STATE.research.opportunities.findIndex(x=>x.id===ex.id);STATE.research.opportunities[i]=obj;} else STATE.research.opportunities.unshift(obj); });
+        break;
+      }
+      case 'add-src':
+        openFormModal('Add Research Source', [{name:'title',label:'Title',req:true},{name:'author',label:'Author'},{name:'year',label:'Year',val:'2026'},{name:'project',label:'Project',val:'HAEP'},{name:'takeaway',label:'Takeaway',type:'textarea'}], d=>STATE.research.sources.unshift({id:uid(),...d})); break;
+      case 'add-int':
+        openFormModal('Add Interview Prompt', [{name:'program',label:'Programme',val:'HAEP'},{name:'question',label:'Question',req:true},{name:'answer',label:'Prepared Answer',type:'textarea'}], d=>STATE.research.interviews.unshift({id:uid(),...d})); break;
+      case 'add-port':
+        openFormModal('Add Completed Research Work', [{name:'title',label:'Title',req:true},{name:'date',label:'Date',type:'date'},{name:'summary',label:'Summary',type:'textarea'}], d=>STATE.research.portfolio.unshift({id:uid(),...d})); break;
+      case 'del-res': STATE.research[el.dataset.key]=STATE.research[el.dataset.key].filter(x=>x.id!==id); commit(); break;
+
+      case 'edit-tu-core':
+        openFormModal('Edit Tumar Vision & Mission', [{name:'vision',label:'Vision',type:'textarea',val:STATE.tumar.vision},{name:'mission',label:'Mission',type:'textarea',val:STATE.tumar.mission}], d=>{STATE.tumar.vision=d.vision;STATE.tumar.mission=d.mission;}); break;
+      case 'add-tu-legal':
+        openFormModal('Add Legal Framework Note', [{name:'title',label:'Title',req:true},{name:'status',label:'Status',type:'select',options:['Researching','In Progress','Verified']},{name:'notes',label:'Notes',type:'textarea'}], d=>STATE.tumar.legalFramework.unshift({id:uid(),...d})); break;
+      case 'add-tu-feat':
+      case 'edit-tu-feat': {
+        const ex = act==='edit-tu-feat'?STATE.tumar.features.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Tumar Feature':'Add Tumar Feature', [
+          {name:'name',label:'Feature Name',req:true,val:ex?.name},
+          {name:'priority',label:'Priority',type:'select',options:['Core MVP','Phase 2','Future'],val:ex?.priority},
+          {name:'status',label:'Status',type:'select',options:['Idea','Researching','Designing','Building','Live'],val:ex?.status},
+          {name:'description',label:'Description',type:'textarea',val:ex?.description}
+        ], d => { const obj={id:ex?ex.id:uid(),...d}; if(ex){const i=STATE.tumar.features.findIndex(x=>x.id===ex.id);STATE.tumar.features[i]=obj;} else STATE.tumar.features.push(obj); });
+        break;
+      }
+      case 'add-tu-part': openFormModal('Add Collaborator / Org', [{name:'name',label:'Name / Org',req:true},{name:'role',label:'Role'},{name:'contact',label:'Contact'},{name:'notes',label:'Notes',type:'textarea'}], d=>STATE.tumar.collaborators.unshift({id:uid(),...d})); break;
+      case 'add-tu-fund': openFormModal('Add Funding / Grant', [{name:'name',label:'Grant / Incubator',req:true},{name:'amount',label:'Amount'},{name:'deadline',label:'Deadline',type:'date'},{name:'status',label:'Status',type:'select',options:['Researching','Applying','Submitted','Awarded']}], d=>STATE.tumar.funding.unshift({id:uid(),...d})); break;
+      case 'add-tu-ms': openFormModal('Add Tumar Milestone', [{name:'title',label:'Milestone',req:true},{name:'due',label:'Target Date',type:'date'}], d=>STATE.tumar.milestones.push({id:uid(),...d,done:false})); break;
+      case 'tog-tu-ms': { const m=STATE.tumar.milestones.find(x=>x.id===id); if(m){m.done=!m.done; commit();} break; }
+      case 'add-tu-meet': openFormModal('Add Meeting Note', [{name:'title',label:'Title',req:true},{name:'date',label:'Date',type:'date'},{name:'notes',label:'Notes',type:'textarea'}], d=>STATE.tumar.meetings.unshift({id:uid(),...d})); break;
+      case 'add-tu-win': openFormModal('Add Tumar Achievement', [{name:'title',label:'Achievement',req:true},{name:'date',label:'Date',type:'date'},{name:'impact',label:'Impact',type:'textarea'}], d=>STATE.tumar.achievements.unshift({id:uid(),...d})); break;
+      case 'del-tu': STATE.tumar[el.dataset.key]=STATE.tumar[el.dataset.key].filter(x=>x.id!==id); commit(); break;
+
+      case 'sel-disc': setTab('knowledge_sel', id); break;
+      case 'edit-disc': { const d=STATE.knowledge.find(x=>x.id===id); openFormModal(`Edit ${d.name}`,[{name:'exploredLevel',label:'Exploration (%)',type:'number',min:0,max:100,val:d.exploredLevel},{name:'overviewNotes',label:'Overview Notes',type:'textarea',val:d.overviewNotes}], v=>{d.exploredLevel=Number(v.exploredLevel);d.overviewNotes=v.overviewNotes;}); break; }
+      case 'add-ktopic':
+      case 'edit-ktopic': {
+        const disc=STATE.knowledge.find(x=>x.id===el.dataset.disc), ex=act==='edit-ktopic'?disc.topics.find(t=>t.id===id):null;
+        openFormModal(ex?`Edit Topic (${disc.name})`:`Add Topic to ${disc.name}`, [
+          {name:'title',label:'Topic Title',req:true,val:ex?.title},
+          {name:'status',label:'Status',type:'select',options:['Want to Investigate','Exploring','Deep Dive','Synthesized'],val:ex?.status},
+          {name:'resources',label:'Books, Articles & Websites',type:'textarea',val:ex?.resources},
+          {name:'notes',label:'Notes & Discoveries',type:'textarea',val:ex?.notes},
+          {name:'questions',label:'Questions & Reflections',type:'textarea',val:ex?.questions},
+          {name:'connections',label:'Connections Between Disciplines',val:ex?.connections}
+        ], d => { const obj={id:ex?ex.id:uid(),...d}; if(ex){const i=disc.topics.findIndex(x=>x.id===ex.id);disc.topics[i]=obj;} else disc.topics.unshift(obj); });
+        break;
+      }
+      case 'del-ktopic': { const disc=STATE.knowledge.find(x=>x.id===el.dataset.disc); disc.topics=disc.topics.filter(t=>t.id!==id); commit(); break; }
+
+      case 'add-vocab': openFormModal('Add Vocabulary Word', [{name:'word',label:'Word',req:true},{name:'pos',label:'Part of Speech',val:'adjective'},{name:'meaning',label:'Meaning',type:'textarea',req:true},{name:'example',label:'Example Sentence',type:'textarea'}], d=>STATE.communication.vocabulary.unshift({id:uid(),...d,used:false})); break;
+      case 'tog-vocab': { const v=STATE.communication.vocabulary.find(x=>x.id===id); if(v){v.used=!v.used; commit();} break; }
+      case 'add-speak': openFormModal('Log Speaking Practice', [{name:'topic',label:'Topic',req:true},{name:'date',label:'Date',type:'date'},{name:'fillerRating',label:'Filler Awareness',val:'Improved'},{name:'notes',label:'Notes',type:'textarea'}], d=>STATE.communication.speakingLogs.unshift({id:uid(),...d})); break;
+      case 'add-write': openFormModal('Add Writing Sample', [{name:'title',label:'Title',req:true},{name:'style',label:'Style',val:'Analytical'},{name:'excerpt',label:'Excerpt',type:'textarea',req:true}], d=>STATE.communication.writingSamples.unshift({id:uid(),...d})); break;
+      case 'add-arg': openFormModal('Add Argument Exercise', [{name:'claim',label:'Core Claim',req:true},{name:'evidence',label:'Evidence & Logic',type:'textarea'},{name:'counter',label:'Counter-Argument & Rebuttal',type:'textarea'}], d=>STATE.communication.arguments.unshift({id:uid(),...d})); break;
+      case 'del-comm': STATE.communication[el.dataset.key]=STATE.communication[el.dataset.key].filter(x=>x.id!==id); commit(); break;
+
+      case 'edit-soc': { const t=STATE.social.topics.find(x=>x.id===id); openFormModal(t.name,[{name:'status',label:'Stage',type:'select',options:['Exploring','Practicing','Confident'],val:t.status},{name:'reflection',label:'Reflection',type:'textarea',val:t.reflection},{name:'challenge',label:'Practice Focus',type:'textarea',val:t.challenge}], d=>Object.assign(t,d)); break; }
+      case 'add-soc-ch': openFormModal('Add Social Challenge', [{name:'title',label:'Challenge',req:true},{name:'outcome',label:'Outcome / Notes',type:'textarea'}], d=>STATE.social.challenges.unshift({id:uid(),...d,done:false})); break;
+      case 'tog-soc-ch': { const c=STATE.social.challenges.find(x=>x.id===id); if(c){c.done=!c.done; commit();} break; }
+      case 'del-soc-ch': STATE.social.challenges=STATE.social.challenges.filter(x=>x.id!==id); commit(); break;
+
+      case 'add-fin': openFormModal('Add Ledger Entry', [{name:'label',label:'Description',req:true},{name:'type',label:'Type',type:'select',options:['Expense','Savings','Income']},{name:'amount',label:'Amount ($)',type:'number',step:'0.01',req:true},{name:'date',label:'Date',type:'date',val:'2027-01-15'}], d=>STATE.finance.ledger.unshift({id:uid(),...d,amount:Number(d.amount)})); break;
+      case 'del-fin': STATE.finance.ledger=STATE.finance.ledger.filter(x=>x.id!==id); commit(); break;
+      case 'tog-fin': { const t=STATE.finance.topics.find(x=>x.id===id); if(t){t.mastered=!t.mastered; commit();} break; }
+      case 'edit-fin': { const t=STATE.finance.topics.find(x=>x.id===id); openFormModal(t.name,[{name:'resources',label:'Learning Resources',type:'textarea',val:t.resources},{name:'reflection',label:'Practical Reflection',type:'textarea',val:t.reflection}], d=>Object.assign(t,d)); break; }
+
+      case 'add-cult':
+      case 'edit-cult': {
+        const k=el.dataset.kind, ex=act==='edit-cult'?STATE[k].find(x=>x.id===id):null;
+        const isA=k==='anime', isM=k==='music';
+        const flds = [
+          {name:'title',label:'Title / Name',req:true,val:ex?.title},
+          {name:'creator',label:isM?'Artist / Band':'Author / Director / Studio',val:ex?.creator},
+          {name:'genre',label:'Genre',val:ex?.genre},
+          {name:'status',label:isM?'Type':'Status',type:'select',options:isM?['Artist','Album','Song','Playlist']:['Wishlist','Currently','Completed'],val:ex?.status},
+          {name:'rating',label:'Rating (1–10)',type:'number',step:'0.5',min:1,max:10,val:ex?.rating}
+        ];
+        if(isA) flds.push({name:'epCurrent',label:'Episodes Watched',type:'number',val:ex?.epCurrent||0},{name:'epTotal',label:'Total Episodes',type:'number',val:ex?.epTotal||12});
+        if(k==='reading') flds.push({name:'quotes',label:'Favourite Quotations',type:'textarea',val:ex?.quotes});
+        if(isM) flds.push({name:'link',label:'Playlist / Track Link',type:'url',val:ex?.link});
+        flds.push({name:'notes',label:'Review / Characters / Reflections',type:'textarea',val:ex?.notes});
+        openFormModal(ex?`Edit ${k}`:`Add to ${k}`, flds, (d,img)=>{
+          const obj={id:ex?ex.id:uid(),image:img,...d,epCurrent:Number(d.epCurrent||0),epTotal:Number(d.epTotal||0)};
+          if(ex){const i=STATE[k].findIndex(x=>x.id===ex.id);STATE[k][i]=obj;} else STATE[k].unshift(obj);
+        }, {label:'Cover / Poster Image',initial:ex?.image||''});
+        break;
+      }
+      case 'inc-ep': { const a=STATE.anime.find(x=>x.id===id); if(a){a.epCurrent=(a.epCurrent||0)+1; commit();} break; }
+      case 'add-creat':
+      case 'edit-creat': {
+        const ex = act==='edit-creat'?STATE.creativity.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Creative Project':'Add Creative Project', [
+          {name:'title',label:'Title',req:true,val:ex?.title},
+          {name:'medium',label:'Medium / Hobby',type:'select',options:['Painting','Visual Arts','Creative Writing','Photography','New Hobby','Returning Interest'],val:ex?.medium},
+          {name:'date',label:'Date',type:'date',val:ex?.date||'2027-01-15'},
+          {name:'notes',label:'Notes & Story',type:'textarea',val:ex?.notes}
+        ], (d,img)=>{ const obj={id:ex?ex.id:uid(),image:img,...d}; if(ex){const i=STATE.creativity.findIndex(x=>x.id===ex.id);STATE.creativity[i]=obj;} else STATE.creativity.unshift(obj); }, {label:'Artwork / Photo',initial:ex?.image||''});
+        break;
+      }
+
+      case 'add-ev':
+        openFormModal('Add Event / Appointment', [{name:'title',label:'Title',req:true},{name:'date',label:'Date',type:'date',req:true,val:el.dataset.date||STATE.meta.selectedDay},{name:'category',label:'Category',type:'select',options:['Personal','Appointment','Exam','Culture']},{name:'notes',label:'Notes',type:'textarea'}], d=>STATE.events.push({id:uid(),...d})); break;
+      case 'edit-wb': {
+        const w=STATE.lifestyle.wellbeing;
+        openFormModal('Update Wellbeing Check-In', [
+          {name:'mood',label:'Mood',type:'select',options:['Rough','Low','Okay','Good','Great'],val:w.mood},
+          {name:'energy',label:'Energy (1–5)',type:'number',min:1,max:5,val:w.energy},
+          {name:'sleepHours',label:'Sleep Hours',type:'number',step:'0.5',val:w.sleepHours},
+          {name:'screenHours',label:'Screen Time (hrs)',type:'number',step:'0.5',val:w.screenHours},
+          {name:'waterGlasses',label:'Water Glasses',type:'number',val:w.waterGlasses},
+          {name:'movementMinutes',label:'Movement (mins)',type:'number',val:w.movementMinutes},
+          {name:'notes',label:'Reflection',type:'textarea',val:w.notes}
+        ], d=>Object.assign(STATE.lifestyle.wellbeing,{...d,energy:Number(d.energy),sleepHours:Number(d.sleepHours),screenHours:Number(d.screenHours),waterGlasses:Number(d.waterGlasses),movementMinutes:Number(d.movementMinutes)}));
+        break;
+      }
+      case 'add-rout': { const t=prompt('New routine:'); if(t){STATE.lifestyle.routines.push({id:uid(),title:t,doneToday:false}); commit();} break; }
+      case 'tog-rout': { const r=STATE.lifestyle.routines.find(x=>x.id===id); if(r){r.doneToday=!r.doneToday; commit();} break; }
+      case 'add-dig': { const t=prompt('Digital organisation task:'); if(t){STATE.lifestyle.digitalOrgChecklist.push({id:uid(),title:t,done:false}); commit();} break; }
+      case 'tog-dig': { const d=STATE.lifestyle.digitalOrgChecklist.find(x=>x.id===id); if(d){d.done=!d.done; commit();} break; }
+      case 'del-life': STATE.lifestyle[el.dataset.key]=STATE.lifestyle[el.dataset.key].filter(x=>x.id!==id); commit(); break;
+
+      case 'add-mgoal':
+      case 'edit-mgoal': {
+        const ex = act==='edit-mgoal'?STATE.manifestation.goals.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Manifestation Goal':'New Manifestation Goal', [
+          {name:'outcome',label:'Desired Outcome',req:true,val:ex?.outcome},
+          {name:'why',label:'Why It Matters',type:'textarea',val:ex?.why},
+          {name:'affirmations',label:'Affirmations',val:ex?.affirmations},
+          {name:'practices',label:'Preferred Practices',val:ex?.practices||'Scripting & Visualisation'},
+          {name:'apps',label:'Apps & Tools',val:ex?.apps},
+          {name:'notes',label:'Notes & Reflections',type:'textarea',val:ex?.notes}
+        ], (d,img)=>{ const obj={id:ex?ex.id:uid(),image:img,...d}; if(ex){const i=STATE.manifestation.goals.findIndex(x=>x.id===ex.id);STATE.manifestation.goals[i]=obj;} else STATE.manifestation.goals.unshift(obj); }, {label:'Associated Image',initial:ex?.image||''});
+        break;
+      }
+      case 'add-vimg': openFormModal('Add Vision Board Image',[{name:'caption',label:'Caption / Intention'}], (d,img)=>STATE.manifestation.visionBoard.unshift({id:uid(),image:img,caption:d.caption}), {label:'Vision Board Image',required:true}); break;
+      case 'add-script': openFormModal('New Scripting Entry',[{name:'title',label:'Title',req:true},{name:'date',label:'Date',type:'date',val:'2027-01-15'},{name:'body',label:'Present-Tense Script',type:'textarea',req:true}], d=>STATE.manifestation.scripting.unshift({id:uid(),...d})); break;
+      case 'add-mrout': { const t=prompt('Manifestation practice:'); if(t){STATE.manifestation.routines.push({id:uid(),title:t,done:false}); commit();} break; }
+      case 'tog-mrout': { const r=STATE.manifestation.routines.find(x=>x.id===id); if(r){r.done=!r.done; commit();} break; }
+      case 'add-mres': openFormModal('Add Manifestation Resource',[{name:'name',label:'Resource / App',req:true},{name:'notes',label:'Notes / Link',type:'textarea'}], d=>STATE.manifestation.resources.unshift({id:uid(),...d})); break;
+      case 'del-manif': STATE.manifestation[el.dataset.key]=STATE.manifestation[el.dataset.key].filter(x=>x.id!==id); commit(); break;
+
+      case 'add-wl':
+      case 'edit-wl': {
+        const ex = act==='edit-wl'?STATE.wishlist.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Wishlist Item':'Add Visual Wishlist Item', [
+          {name:'name',label:'Item Name',req:true,val:ex?.name},
+          {name:'category',label:'Category',type:'select',options:STATE.wishlistCategories,val:ex?.category},
+          {name:'status',label:'Status',type:'select',options:['wanted','considering','acquired','no longer interested'],val:ex?.status||'wanted'},
+          {name:'priority',label:'Priority',type:'select',options:['High','Medium','Low'],val:ex?.priority||'Medium'},
+          {name:'price',label:'Estimated Price (optional)',val:ex?.price,ph:'$45'},
+          {name:'link',label:'Website Link',type:'url',val:ex?.link},
+          {name:'description',label:'Description',type:'textarea',val:ex?.description},
+          {name:'notes',label:'Notes',val:ex?.notes}
+        ], (d,img)=>{ const obj={id:ex?ex.id:uid(),image:img,...d}; if(ex){const i=STATE.wishlist.findIndex(x=>x.id===ex.id);STATE.wishlist[i]=obj;} else STATE.wishlist.unshift(obj); }, {label:'Item Picture',initial:ex?.image||'',required:true});
+        break;
+      }
+      case 'mv-wl': {
+        const idx=STATE.wishlist.findIndex(x=>x.id===id), t=idx+Number(el.dataset.dir);
+        if(idx>-1&&t>=0&&t<STATE.wishlist.length){[STATE.wishlist[idx],STATE.wishlist[t]]=[STATE.wishlist[t],STATE.wishlist[idx]]; commit();}
+        break;
+      }
+      case 'edit-wl-cats':
+        openFormModal('Edit Wishlist Categories',[{name:'cats',label:'Comma-Separated Categories',val:STATE.wishlistCategories.join(', ')}], d=>{ STATE.wishlistCategories=d.cats.split(',').map(s=>s.trim()).filter(Boolean); }); break;
+
+      case 'add-pj':
+      case 'edit-pj': {
+        const ex = act==='edit-pj'?STATE.journals.personal.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Journal Entry':'New Personal Journal Entry', [
+          {name:'title',label:'Entry Title',req:true,val:ex?.title},
+          {name:'date',label:'Date',type:'date',val:ex?.date||'2027-01-15'},
+          {name:'tags',label:'Tags',val:ex?.tags,ph:'reflection, winter'},
+          {name:'physicalRef',label:'Physical Notebook Reference (optional)',val:ex?.physicalRef,ph:'e.g., Espresso Moleskine p. 12'},
+          {name:'body',label:'Free Writing',type:'textarea',val:ex?.body}
+        ], d=>{ const obj={id:ex?ex.id:uid(),...d,fav:ex?ex.fav:false}; if(ex){const i=STATE.journals.personal.findIndex(x=>x.id===ex.id);STATE.journals.personal[i]=obj;} else STATE.journals.personal.unshift(obj); });
+        break;
+      }
+      case 'fav-pj': { const j=STATE.journals.personal.find(x=>x.id===id); if(j){j.fav=!j.fav; commit();} break; }
+      case 'add-rj':
+        openFormModal('New Research Journal Index Entry', [
+          {name:'project',label:'Project / Discipline',req:true,val:'HAEP Essay'},
+          {name:'date',label:'Date',type:'date',val:'2027-01-15'},
+          {name:'question',label:'Research Question',req:true},
+          {name:'sources',label:'Sources Consulted'},
+          {name:'observations',label:'Ideas, Observations & Hypotheses',type:'textarea'},
+          {name:'followup',label:'Follow-up Questions'},
+          {name:'physicalRef',label:'Physical Notebook Ref'}
+        ], d=>STATE.journals.researchIndex.unshift({id:uid(),...d}));
+        break;
+      case 'del-j': STATE.journals[el.dataset.kind]=STATE.journals[el.dataset.kind].filter(x=>x.id!==id); commit(); break;
+
+      case 'edit-vb': {
+        const v=STATE.visionBinder;
+        openFormModal('Edit 2027 Vision & Identity', [
+          {name:'vision2027',label:'My 2027 Vision',type:'textarea',val:v.vision2027},
+          {name:'idealIdentity',label:'My Ideal 2027 Identity',type:'textarea',val:v.idealIdentity},
+          {name:'intentions',label:'Annual Intentions',type:'textarea',val:v.intentions},
+          {name:'affirmations',label:'Personal Affirmations',type:'textarea',val:v.affirmations}
+        ], d=>Object.assign(STATE.visionBinder,d));
+        break;
+      }
+      case 'edit-letter': openFormModal('Letter to My Future Self',[{name:'letterToFutureSelf',label:'Dear December 2027 Me...',type:'textarea',val:STATE.visionBinder.letterToFutureSelf}], d=>{STATE.visionBinder.letterToFutureSelf=d.letterToFutureSelf;}); break;
+      case 'add-agoal':
+      case 'edit-agoal': {
+        const ex = act==='edit-agoal'?STATE.visionBinder.annualGoals.find(x=>x.id===id):null;
+        openFormModal(ex?'Edit Annual Goal':'Add Annual Goal',[{name:'title',label:'Goal',req:true,val:ex?.title},{name:'area',label:'Area',val:ex?.area||'Academics'},{name:'progress',label:'Progress (%)',type:'number',min:0,max:100,val:ex?.progress??0}], d=>{ const obj={id:ex?ex.id:uid(),title:d.title,area:d.area,progress:Number(d.progress)}; if(ex){const i=STATE.visionBinder.annualGoals.findIndex(x=>x.id===ex.id);STATE.visionBinder.annualGoals[i]=obj;} else STATE.visionBinder.annualGoals.push(obj); });
+        break;
+      }
+      case 'del-agoal': STATE.visionBinder.annualGoals=STATE.visionBinder.annualGoals.filter(x=>x.id!==id); commit(); break;
+      case 'add-collage': openFormModal('Add Collage Photo',[{name:'caption',label:'Caption'}], (d,img)=>STATE.visionBinder.collage.unshift({id:uid(),image:img,caption:d.caption}), {label:'Collage Image',required:true}); break;
+      case 'del-col': STATE.visionBinder.collage=STATE.visionBinder.collage.filter(x=>x.id!==id); commit(); break;
+      case 'edit-mmeta': {
+        const ch = STATE.visionBinder.months[Number(el.dataset.m)];
+        openFormModal(`Edit ${ch.name} 2027 Chapter`, [
+          {name:'theme',label:'Monthly Theme',val:ch.theme},
+          {name:'vision',label:'Monthly Vision',type:'textarea',val:ch.vision},
+          {name:'manifestationIntentions',label:'Manifestation Intentions',type:'textarea',val:ch.manifestationIntentions},
+          {name:'culturePlan',label:'Books, Films, Music & Experiences',type:'textarea',val:ch.culturePlan},
+          {name:'importantDates',label:'Important Dates',type:'textarea',val:ch.importantDates},
+          {name:'reflections',label:'Monthly Reflections',type:'textarea',val:ch.reflections}
+        ], d=>Object.assign(ch,d));
+        break;
+      }
+      case 'add-mgoal2': { const t=prompt('Add goal to this monthly chapter:'); if(t){ STATE.visionBinder.months[Number(el.dataset.m)][el.dataset.field].push({id:uid(),text:t,done:false}); commit(); } break; }
+      case 'tog-mgoal2': { const g=STATE.visionBinder.months[Number(el.dataset.m)][el.dataset.field].find(x=>x.id===id); if(g){g.done=!g.done; commit();} break; }
+      case 'del-mgoal2': { const arr=STATE.visionBinder.months[Number(el.dataset.m)][el.dataset.field]; STATE.visionBinder.months[Number(el.dataset.m)][el.dataset.field]=arr.filter(x=>x.id!==id); commit(); break; }
+      case 'mv-mgoal': {
+        const fromM=Number(el.dataset.m), f=el.dataset.field;
+        openFormModal('Move / Postpone Goal to Another Month', [{name:'toMonth',label:'Destination Month',type:'select',options:MONTHS,val:MONTHS[fromM]}], d=>{
+          const toM=MONTHS.indexOf(d.toMonth);
+          if(toM>-1 && toM!==fromM){
+            const item=STATE.visionBinder.months[fromM][f].find(x=>x.id===id);
+            if(item){ STATE.visionBinder.months[fromM][f]=STATE.visionBinder.months[fromM][f].filter(x=>x.id!==id); STATE.visionBinder.months[toM][f].push(item); }
+          }
+        });
+        break;
+      }
+
+      case 'add-ach':
+        openFormModal('Log Achievement', [
+          {name:'title',label:'Achievement / Award',req:true},
+          {name:'category',label:'Category',type:'select',options:['Academic','Research','Competition','Project','Personal','Certificate']},
+          {name:'date',label:'Date',type:'date',val:'2027-01-15'},
+          {name:'notes',label:'Details',type:'textarea'}
+        ], (d,img)=>STATE.achievements.unshift({id:uid(),image:img,...d}), {label:'Certificate / Photo (optional)'});
+        break;
+      case 'add-mem':
+        openFormModal('Add 2027 Memory', [
+          {name:'title',label:'Memory Title',req:true},
+          {name:'category',label:'Category',type:'select',options:['Favourite Moment','New Experience','Place Visited','Conversation','Milestone']},
+          {name:'place',label:'Location (optional)'},
+          {name:'date',label:'Date',type:'date',val:'2027-01-15'},
+          {name:'notes',label:'Story & Details',type:'textarea'}
+        ], (d,img)=>STATE.memories.unshift({id:uid(),image:img,...d}), {label:'Memory Photograph (optional)'});
+        break;
+      case 'add-rev':
+        openFormModal('New Reflection / Review', [
+          {name:'type',label:'Review Type',type:'select',options:['Weekly','Monthly','Quarterly','Mid-Year','2027 Year-in-Review']},
+          {name:'period',label:'Period Label',val:'January 2027'},
+          {name:'title',label:'Headline',req:true},
+          {name:'wins',label:'Achievements & Progress',type:'textarea'},
+          {name:'lessons',label:'Challenges & Lessons',type:'textarea'},
+          {name:'next',label:'Future Priorities',type:'textarea'}
+        ], d=>STATE.reviews.unshift({id:uid(),...d}));
+        break;
+    }
+  });
+
+  document.addEventListener('change', e => {
+    if (e.target.dataset.action === 'wl-st') setTab('wl_st', e.target.value);
+  });
+  document.addEventListener('input', e => {
+    if (e.target.dataset.action === 'j-search') {
+      STATE.meta.activeSubTab.jq = e.target.value;
+      saveState(true); render();
+      const inp = document.querySelector('[data-action="j-search"]');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape') closeModal();
+  });
+  document.getElementById('menu-toggle').onclick = () => document.getElementById('sidebar').classList.toggle('open');
+
+  loadState().then(() => render());
+})();
+</script>
+</body>
+</html>
+```
